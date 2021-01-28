@@ -29,11 +29,11 @@ systemctl status network
 cat /etc/machine-id
 ```
 5. Update confStor json 
-hostname - hostname for relative srvnode_1/2/3
-metadata_devices - metadata devices(partition created in step-5)
-private_interfaces - available network interfaces -first will be confider as lnet interface
-interface_type - tcp/o2ib
-transport_type - lnet
+- hostname - hostname for relative srvnode_1/2/3
+- metadata_devices - metadata devices(partition created in step-5)
+- private_interfaces - available network interfaces -first will be confider as lnet interface
+- interface_type - tcp/o2ib
+- transport_type - lnet
 
 Run mini provisioner 
 ```
@@ -42,8 +42,12 @@ Run mini provisioner
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
 ```
-6. create cdf file and bootstrap hctl
-created a cdf file and bootstrap hctl
+6. create cdf file
+- Create a cdf file, See reference section 1 for more details
+- bootstrap cluster.
+```
+hctl bootstrap /root/singlenode.yaml
+```
 
 7. Run m0crate test	
 Test IO
@@ -52,4 +56,38 @@ Testing:
 dd if=/dev/urandom of=/tmp/128M bs=1M count=128
 /opt/seagate/cortx/hare/libexec/m0crate-io-conf > /tmp/m0crate-io.yaml
 m0crate -S /tmp/m0crate-io.yaml
+```
+
+References:
+1. Singlenode cluster definition file.
+update hostname, data_iface, data devices
+```
+[root@ssc-vm-1409 ~]# cat /root/singlenode.yaml
+# Cluster Description File (CDF).
+# See `cfgen --help-schema` for the format description.
+
+nodes:
+  - hostname: ssc-vm-1409.colo.seagate.com # [user@]hostname
+    data_iface: eth1        # name of data network interface
+    #data_iface_type: o2ib  # type of network interface (optional);
+                            # supported values: "tcp" (default), "o2ib"
+    m0_servers:
+      - runs_confd: true
+        io_disks:
+          data: []
+      - io_disks:
+          meta_data: /dev/vg_srvnode_1_md1/lv_raw_md1
+          data:
+            - /dev/sdx-nodevice
+            - /dev/sdy-nodevice
+            - /dev/sdz-nodevice
+    m0_clients:
+      s3: 0         # number of S3 servers to start
+      other: 2      # max quantity of other Motr clients this host may have
+pools:
+  - name: the pool
+    #type: sns  # optional; supported values: "sns" (default), "dix", "md"
+    data_units: 1
+    parity_units: 0
+    #allowed_failures: { site: 0, rack: 0, encl: 0, ctrl: 0, disk: 0 }
 ```
