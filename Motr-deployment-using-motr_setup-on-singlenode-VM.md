@@ -15,12 +15,8 @@ yum install -y cortx-motr --nogpgcheck
 yum install -y cortx-hare --nogpgcheck
 yum install -y cortx-py-utils --nogpgcheck
 ```
-3. Install py modules(ConfStor)
-```
-pip3 install toml pyyaml
-```
 
-4. create a machine-id - Required only for VM, not on HW
+3. create a machine-id - Required only for VM, not on HW
 ```
 rm -f /etc/machine-id /var/lib/dbus/machine-id
 dbus-uuidgen --ensure=/etc/machine-id
@@ -28,7 +24,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-5. Update confStor json 
+4. Update confStor json 
 - hostname - hostname for relative srvnode_1/2/3
 - metadata_devices - metadata devices(partition created in step-5)
 - private_interfaces - available network interfaces -first will be confider as lnet interface
@@ -37,19 +33,19 @@ cat /etc/machine-id
 
 Run mini provisioner 
 ```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-/opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
+motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
+motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
+motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
+motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
 ```
-6. create cdf file
+5. create cdf file
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
 hctl bootstrap /root/singlenode.yaml
 ```
 
-7. Run m0crate test	
+6. Run m0crate test	
 Test IO
 Testing:
 ```
