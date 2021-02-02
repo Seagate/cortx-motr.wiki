@@ -1,4 +1,9 @@
+Pre requisites:
+* partition on metadata device should be available, always {metadata device} partition 2 would be used for SWAP and raw meta data.
+* all the required fields are populated on confstor.
+* cluster definition file should be available if we are doing a manual deploy without hare.
 
+follow the below steps to deploy motr and hare component on a single node VM.
 1. Add yum repos for motr, hare, consul
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
