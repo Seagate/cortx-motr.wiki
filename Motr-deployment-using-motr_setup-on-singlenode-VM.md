@@ -1,5 +1,11 @@
 Pre requisites:
 * partition on metadata device should be available, always {metadata device} partition 2 would be used for SWAP and raw meta data.
+  If not configured - 
+  ```
+  parted {metadata_device} mklabel gpt
+  parted {metadata_device} mkpart primary ext4 0% 10%
+  parted {metadata_device} mkpart primary ext4 10% 100%
+  ```
 * all the required fields are populated on confstor.
 * cluster definition file should be available if we are doing a manual deploy without hare.
 
@@ -77,11 +83,10 @@ nodes:
         io_disks:
           data: []
       - io_disks:
-          meta_data: /dev/vg_srvnode_1_md1/lv_raw_md1
+          #meta_data: /path/to/meta-data_volume
           data:
-            - /dev/sdx-nodevice
-            - /dev/sdy-nodevice
-            - /dev/sdz-nodevice
+            - /dev/{data_device1}
+            - /dev/{data_device2}
     m0_clients:
       s3: 0         # number of S3 servers to start
       other: 2      # max quantity of other Motr clients this host may have
