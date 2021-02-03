@@ -41,6 +41,7 @@ cat /etc/machine-id
 - private_interfaces - available network interfaces -first will be confider as lnet interface
 - interface_type - tcp/o2ib
 - transport_type - lnet
+- node_type - VM
 
 Run mini provisioner 
 ```
