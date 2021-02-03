@@ -44,10 +44,10 @@ cat /etc/machine-id
 
 Run mini provisioner 
 ```
-motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
-motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/motr_prov_conf.json
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
 ```
 5. create cdf file
 - Create a cdf file, See reference section 1 for more details
