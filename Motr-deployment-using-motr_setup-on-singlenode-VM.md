@@ -54,7 +54,7 @@ Run mini provisioner
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
-hctl bootstrap /root/singlenode.yaml
+hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
 6. Run m0crate test	
