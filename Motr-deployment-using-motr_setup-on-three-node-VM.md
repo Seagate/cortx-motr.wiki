@@ -45,6 +45,7 @@ Run mini provisioner
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
 ```
 Steps [5-6] are for primary node only:
+
 5. create cdf file
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
@@ -72,7 +73,7 @@ update hostname, data_iface, data devices
 nodes:
   - hostname: ssc-vm-2004.colo.seagate.com # [user@]hostname
     data_iface: eth1        # name of data network interface
-    #data_iface_type: o2ib  # type of network interface (optional);
+    #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
       - runs_confd: true
@@ -89,7 +90,7 @@ nodes:
 
   - hostname: ssc-vm-2005.colo.seagate.com # [user@]hostname
     data_iface: eth1        # name of data network interface
-    #data_iface_type: o2ib  # type of network interface (optional);
+    #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
       - runs_confd: true
@@ -106,7 +107,7 @@ nodes:
 
   - hostname: ssc-vm-2006.colo.seagate.com # [user@]hostname
     data_iface: eth1        # name of data network interface
-    #data_iface_type: o2ib  # type of network interface (optional);
+    #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
       - runs_confd: true
