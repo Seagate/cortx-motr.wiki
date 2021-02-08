@@ -37,8 +37,8 @@ cat /etc/machine-id
 ```
 4. Update confStor json 
 - hostname - hostname for relative srvnode_1/2/3
-- metadata_devices - metadata devices(partition created in step-5)
-- private_interfaces - available network interfaces -first will be confider as lnet interface
+- metadata_devices - metadata devices
+- private_interfaces - available network interfaces -first will be consider as lnet interface
 - interface_type - tcp/o2ib
 - transport_type - lnet
 - node_type - VM
