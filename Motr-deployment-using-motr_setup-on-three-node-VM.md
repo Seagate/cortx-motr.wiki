@@ -50,7 +50,7 @@ Steps [5-6] are for primary node only:
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
-hctl bootstrap --mkfs /root/singlenode.yaml
+hctl bootstrap --mkfs /root/threenode.yaml
 ```
 
 6. Run m0crate test	
@@ -63,10 +63,10 @@ m0crate -S /tmp/m0crate-io.yaml
 ```
 
 References:
-1. Singlenode cluster definition file.
+1. Threenode cluster definition file.
 update hostname, data_iface, data devices
 ```
-[root@ssc-vm-1409 ~]# cat /root/singlenode.yaml
+[root@ssc-vm-1409 ~]# cat /root/threenode.yaml
 # Cluster Description File (CDF).
 # See `cfgen --help-schema` for the format description.
 
