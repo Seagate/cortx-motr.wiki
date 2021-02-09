@@ -41,7 +41,7 @@ Run mini provisioner
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-# before running test stage, make sure all three node completed it's init stage
+# before running test stage, make sure all three node completed its init stage
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
 ```
 Steps [5-6] are for primary node only:
