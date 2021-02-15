@@ -1,11 +1,5 @@
 Pre requisites:
-* partition on metadata device should be available, always {metadata device} partition 2 would be used for SWAP and raw meta data.
-  If not configured - 
-  ```
-  parted {metadata_device} mklabel gpt
-  parted {metadata_device} mkpart primary ext4 0% 10%
-  parted {metadata_device} mkpart primary ext4 10% 100%
-  ```
+
 * all the required fields are populated on confstor.
 * cluster definition file should be available if we are doing a manual deploy without hare.
 
