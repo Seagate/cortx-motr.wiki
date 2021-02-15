@@ -71,7 +71,7 @@ update hostname, data_iface, data devices
 nodes:
   - hostname: ssc-vm-1409.colo.seagate.com # [user@]hostname
     data_iface: eth1        # name of data network interface
-    #data_iface_type: o2ib  # type of network interface (optional);
+    #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
       - runs_confd: true
