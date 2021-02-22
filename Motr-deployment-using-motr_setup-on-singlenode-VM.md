@@ -9,13 +9,11 @@ follow the below steps to deploy motr and hare component on a single node VM.
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/lustre/custom/tcp/
-
-yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
 ```
 
 2. Install dependent rpm, cortx-motr and cortx-hare.
 ```
-yum -y install consul-1.7.8 --nogpgcheck
+yum -y install consul --nogpgcheck
 yum install -y cortx-motr --nogpgcheck
 yum install -y cortx-hare --nogpgcheck
 yum install -y cortx-py-utils --nogpgcheck
