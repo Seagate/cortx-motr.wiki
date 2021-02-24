@@ -28,6 +28,13 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |       |FOM Scheduling and AST |             |          |                     |                  |                    |
 |       |Advantages and disadvantages of AST| Nikita    |       |     |                 |                    |
 |       |Possible design alternatives to AST| Nikita    |       |     |                  |                   |
+|25-Feb-2021  |  **Transaction** |Anatoliy     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+|       | Write Log Ahead, FOL conceptual view  |          |          |                |              |                    |
+|       | Logging Structure |             |          |                     |                  |                    |
+|       | Group and its impact on performance |             |          |              |             |                    |
+|       | Stob IO performance for transactions and how it can be speed up |             |          |            |              |                    |
+|       | Use of SSDs for metadata |             |          |                     |                  |                    |
+|       | Credit Calculations |             |          |                     |                  |                    |
 |TBD    |**Layouts and Pool Versions** |Nikita  |           |         |         |                    |
 |       | Formulaic Pool Versions Details  |          |          |                |              |                    |
 |       | Switching Policy |             |          |                     |                  |                    |
@@ -41,13 +48,6 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |       | DIX Put |             |          |                     |                  |                    |
 |       | DIX Get |             |          |            |              |                    |
 |       | DIX Delete |             |          |                     |                  |                    |
-|25-Feb-2021  |  **Transaction** |Anatoliy     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
-|       | Write Log Ahead, FOL conceptual view  |          |          |                |              |                    |
-|       | Logging Structure |             |          |                     |                  |                    |
-|       | Group and its impact on performance |             |          |              |             |                    |
-|       | Stob IO performance for transactions and how it can be speed up |             |          |            |              |                    |
-|       | Use of SSDs for metadata |             |          |                     |                  |                    |
-|       | Credit Calculations |             |          |                     |                  |                    |
 |02-Mar-2021  |  **Resource Manager** |Nikita     |          |            |              |                    |
 |       | RM Selection if current one goes down  |          |          |                |              |                    |
 |       | Use case for read and write |             |          |                     |                  |                    |
