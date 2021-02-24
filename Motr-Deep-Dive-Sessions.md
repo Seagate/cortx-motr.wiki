@@ -10,7 +10,6 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |       |Data DTM         |             |          |                     |                  |                    |
 |       |Performance implication|             |          |                     |                  |                    |
 |       |Using special hardware to speed-up performance|          |        |                     |            |            |
-|11-Feb-2021  |NA         |NA           |NA        |NA       |NA      |Session cancelled due unavailability of the presenter|
 |16-Feb-2021  |**State machines, ASTs, and localities** |Nikita | |[Presentation](https://github.com/Seagate/cortx-motr/blob/documentation/doc/sm/index.rst)  |[Recording](https://seagatetechnology.sharepoint.com/:v:/r/sites/gteamdrv1/tdrive1224/Training/CORTX%20Training/Motr%20Deep%20Dive%20Sessions%20-%20Feb%202021/Recording/Motr%20Deep%20Dive%20Sessions-16-Feb-2021.mp4?csf=1&web=1&e=W82wDm)  | |
 |18-Feb-2021  |**RPC and FOPs** |Madhav    |           |Presentation         |[Recording](https://seagatetechnology.sharepoint.com/:v:/r/sites/gteamdrv1/tdrive1224/Training/CORTX%20Training/Motr%20Deep%20Dive%20Sessions%20-%20Feb%202021/Recording/Motr%20Deep%20Dive%20Sessions-18-Feb-21.mp4?csf=1&web=1&e=uiGoWn)         |                    |
 |       |Coalescing of RPC request|             |          |                     |                  |                    |
