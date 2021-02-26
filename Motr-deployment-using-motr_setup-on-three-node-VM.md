@@ -1,6 +1,7 @@
 Pre requisites:
 * all the required fields are populated on confstor.
 * cluster definition file should be available if we are doing a manual deploy without hare.
+* enable password-less ssh from node-1 to node-2 and node-3; node-2 to node-1 and node-3; node-3 to node-1 and node-2.
 
 follow the below steps[1-4] to deploy motr and hare component on all three VM node.
 1. Add yum repos for motr, hare, consul
@@ -8,16 +9,15 @@ follow the below steps[1-4] to deploy motr and hare component on all three VM no
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/lustre/custom/tcp/
-
-yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
 ```
 
 2. Install dependent rpm, cortx-motr and cortx-hare.
 ```
-yum -y install consul-1.7.8 --nogpgcheck
+yum -y install consul --nogpgcheck
 yum install -y cortx-motr --nogpgcheck
 yum install -y cortx-hare --nogpgcheck
 yum install -y cortx-py-utils --nogpgcheck
+pip3 install toml pyyaml
 ```
 
 3. create a machine-id - Required only for VM, not on HW
@@ -28,21 +28,115 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Update confStor json 
-- hostname - hostname for relative srvnode_1/2/3
-- metadata_devices - metadata devices
-- private_interfaces - available network interfaces -first will be consider as lnet interface
+4. Update confStor json /root/motr_cluster.json on node-1 with below config from respective nodes and copy it to other two nodes
+- machine-id - form /etc/machine-id
+- hostname - hostname for srvnode-1/2/3
+- node_type - VM
+- public_interfaces - available public network interfaces
+- private_interfaces - available private network interfaces -first will be consider as lnet interface
 - interface_type - tcp/o2ib
 - transport_type - lnet
-- node_type - VM
-
+- metadata_devices - metadata devices
+- data_devices - data devices
+```
+{
+  "cluster": {
+    "server_nodes": {
+      "0a31807456be14965f31b49314f5664e": "srvnode-1",
+      "0a31807456be14965f31b49314f5664f": "srvnode-2",
+      "0a31807456be14965f31b49314f56640": "srvnode-3"
+    },
+    "srvnode-1": {
+      "machine_id": "0a31807456be14965f31b49314f5664e",
+      "hostname": "ssc-vm-2004.colo.seagate.com",
+      "node_type": "VM",
+      "network": {
+        "data": {
+          "public_interfaces": [
+            "eth1",
+            "eth2"
+          ],
+          "private_interfaces": [
+            "eth3",
+            "eth4"
+          ],
+          "interface_type": "tcp",
+          "transport_type": "lnet"
+        }
+      },
+      "storage": {
+        "metadata_devices": [
+          "/dev/sdb"
+        ],
+        "data_devices": [
+          "/dev/sdc"
+        ]
+      }
+    },
+    "srvnode-2": {
+      "machine_id": "0a31807456be14965f31b49314f5664f",
+      "hostname": "ssc-vm-2005.colo.seagate.com",
+      "node_type": "VM",
+      "network": {
+        "data": {
+          "public_interfaces": [
+            "eth1",
+            "eth2"
+          ],
+          "private_interfaces": [
+            "eth3",
+            "eth4"
+          ],
+          "interface_type": "tcp",
+          "transport_type": "lnet"
+        }
+      },
+      "storage": {
+        "metadata_devices": [
+          "/dev/sdb"
+        ],
+        "data_devices": [
+          "/dev/sdc"
+        ]
+      }
+    },
+    "srvnode-3": {
+      "machine_id": "0a31807456be14965f31b49314f56640",
+      "hostname": "ssc-vm-2006.colo.seagate.com",
+      "node_type": "VM",
+      "network": {
+        "data": {
+          "public_interfaces": [
+            "eth1",
+            "eth2"
+          ],
+          "private_interfaces": [
+            "eth3",
+            "eth4"
+          ],
+          "interface_type": "tcp",
+          "transport_type": "lnet"
+        }
+      },
+      "storage": {
+        "metadata_devices": [
+          "/dev/sdb"
+        ],
+        "data_devices": [
+          "/dev/sdc"
+        ]
+      }
+    }
+  }
+}
+```
 Run mini provisioner 
 ```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
 # before running test stage, make sure all three node completed its init stage
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
 ```
 Steps [5-6] are for primary node only:
 
@@ -72,7 +166,7 @@ update hostname, data_iface, data devices
 
 nodes:
   - hostname: ssc-vm-2004.colo.seagate.com # [user@]hostname
-    data_iface: eth1        # name of data network interface
+    data_iface: eth3        # name of data network interface
     #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
@@ -89,7 +183,7 @@ nodes:
       other: 2      # max quantity of other Motr clients this host may have
 
   - hostname: ssc-vm-2005.colo.seagate.com # [user@]hostname
-    data_iface: eth1        # name of data network interface
+    data_iface: eth3        # name of data network interface
     #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
@@ -106,7 +200,7 @@ nodes:
       other: 2      # max quantity of other Motr clients this host may have
 
   - hostname: ssc-vm-2006.colo.seagate.com # [user@]hostname
-    data_iface: eth1        # name of data network interface
+    data_iface: eth3        # name of data network interface
     #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
