@@ -17,6 +17,7 @@ yum -y install consul --nogpgcheck
 yum install -y cortx-motr --nogpgcheck
 yum install -y cortx-hare --nogpgcheck
 yum install -y cortx-py-utils --nogpgcheck
+pip3 install toml pyyaml
 ```
 
 3. create a machine-id - Required only for VM, not on HW
@@ -27,20 +28,58 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Update confStor json 
-- hostname - hostname for relative srvnode_1/2/3
-- metadata_devices - metadata devices
-- private_interfaces - available network interfaces -first will be consider as lnet interface
+4. Create confStor json /root/motr_cluster.json with below config
+- machine-id - form /etc/machine-id
+- hostname - hostname for primary node srvnode-1
+- node_type - VM
+- public_interfaces - available public network interfaces
+- private_interfaces - available private network interfaces -first will be consider as lnet interface
 - interface_type - tcp/o2ib
 - transport_type - lnet
-- node_type - VM
-
+- metadata_devices - metadata devices
+- data_devices - data devices
+```
+{
+  "cluster": {
+    "server_nodes": {
+      "0a31807456be14965f31b49314f5664e": "srvnode-1",
+    },
+    "srvnode-1": {
+      "machine_id": "0a31807456be14965f31b49314f5664e",
+      "hostname": "ssc-vm-2004.colo.seagate.com",
+      "node_type": "VM",
+      "network": {
+        "data": {
+          "public_interfaces": [
+            "eth1",
+            "eth2"
+          ],
+          "private_interfaces": [
+            "eth3",
+            "eth4"
+          ],
+          "interface_type": "tcp",
+          "transport_type": "lnet"
+        }
+      },
+      "storage": {
+        "metadata_devices": [
+          "/dev/sdb"
+        ],
+        "data_devices": [
+          "/dev/sdc"
+        ]
+      }
+    }
+  }
+}
+```
 Run mini provisioner 
 ```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup init --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/examples/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
 ```
 5. create cdf file
 - Create a cdf file, See reference section 1 for more details
@@ -67,8 +106,8 @@ update hostname, data_iface, data devices
 # See `cfgen --help-schema` for the format description.
 
 nodes:
-  - hostname: ssc-vm-1409.colo.seagate.com # [user@]hostname
-    data_iface: eth1        # name of data network interface
+  - hostname: ssc-vm-2004.colo.seagate.com # [user@]hostname
+    data_iface: eth3        # name of data network interface
     #data_iface_type: tcp   # type of network interface (optional);
                             # supported values: "tcp" (default), "o2ib"
     m0_servers:
