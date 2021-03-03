@@ -125,8 +125,6 @@ conf json:///root/provisioner_cluster.json set "cluster>srvnode-1>network>data>g
 conf json:///root/provisioner_cluster.json set "cluster>srvnode-1>network>data>roaming_ip=127.0.0.1"
 conf json:///root/provisioner_cluster.json set "cluster>srvnode-1>s3_instances=1"
 
-#add patch here, remove once https://github.com/Seagate/cortx-utils/pull/209 merge
-curl https://raw.githubusercontent.com/Seagate/cortx-utils/split_issue/py-utils/src/utils/conf_store/conf_cli.py -o /usr/lib/python3.6/site-packages/cortx/utils/conf_store/conf_cli.py
 conf json:///root/provisioner_cluster.json set "openldap>root>user=admin"
 conf json:///root/provisioner_cluster.json set "openldap>root>secret=$ENCPW"
 conf json:///root/provisioner_cluster.json set "openldap>sgiam>user=sgiamadmin"
@@ -265,10 +263,10 @@ cat /etc/hosts
 ```
 # Run mini provisioner hare on all three node 
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --post_install
-/opt/seagate/cortx/hare/bin/hare_setup --config json:///root/provisioner_cluster.json --filename '/var/lib/hare/cluster.yaml'
+/opt/seagate/cortx/hare/bin/hare_setup post_install
+/opt/seagate/cortx/hare/bin/hare_setup config --config json:///root/provisioner_cluster.json --file '/var/lib/hare/cluster.yaml'
 ```
-# Fix metadata hardcode device name in /var/lib/hare/cluster.yaml for primary node only
+# Fix metadata hardcode device name in /var/lib/hare/cluster.yaml for primary node only(remove this once hardcode fix)
 ```
 conf yaml:///var/lib/hare/cluster.yaml get "nodes[0]>m0_servers[0]>io_disks>meta_data"
 conf yaml:///var/lib/hare/cluster.yaml set "nodes[0]>m0_servers[0]>io_disks>meta_data=/dev/vg_srvnode-1_md1/lv_raw_md1"
