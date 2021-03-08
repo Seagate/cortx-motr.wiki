@@ -28,6 +28,9 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |       |Advantages and disadvantages of AST| Nikita    |       |     |                 |                    |
 |       |Possible design alternatives to AST| Nikita    |       |     |                  |                   |
 |25-Feb-2021  |  **Transaction** |Anatoliy     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+|       | Interface, high-level model of data flows inside BE        |         |     |            |       |                    |
+|       | Why do we need BE         |         |     |            |       |                    |
+|09-Mar-2021  |  **Transaction** |Anatoliy     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | Write Log Ahead, FOL conceptual view  |          |          |                |              |                    |
 |       | Logging Structure |             |          |                     |                  |                    |
 |       | Group and its impact on performance |             |          |              |             |                    |
@@ -47,27 +50,27 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |       | DIX Put |             |          |                     |                  |                    |
 |       | DIX Get |             |          |            |              |                    |
 |       | DIX Delete |             |          |                     |                  |                    |
-|02-Mar-2021  |  **Resource Manager** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+|TBD      |  **Resource Manager** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | RM Selection if current one goes down  |          |          |                |              |                    |
 |       | Use case for read and write |             |          |                     |                  |                    |
 |       | Resource Locking and failure handling |             |          |              |             |                    |
-|04-Mar-2021  |  **Confd** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+| TBD      |  **Confd** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | Topology and its mapping with motr data structure  |          |          |            |            |                |
 |       | How the data structure gets update with HA events |           |          |            |            |                |
 |       | Types of external Hare Event Motr process |             |          |              |             |                    |
-|09-Mar-2021  |  **Motr Client (Clovis) and its functionality** |Madhav   | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                 |
-|11-Mar-2021  |  **B-Tree in Motr** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+| TBD     |  **Motr Client (Clovis) and its functionality** |Madhav   | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                 |
+| TBD     |  **B-Tree in Motr** |Nikita     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | Current structure  |          |          |            |            |                |
 |       | Typical B-Tree node addition, removal and its add operation to transaction |           |          |            |            |                |
 |       | Basic B-Tree operation standard can we separate them from motr action and database |             |          |              |             |                    |
 |       | Can we get rid of volatile files from node? will help in Swap Space Task  |          |          |            |            |                |
 |       | Credit calculations |           |          |            |            |                |
 |       | New B-Tree Design |             |          |              |             |                    |
-|16-Mar-2021  |  **Balloc** |Huanghua, Shashank   | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
+| TBD     |  **Balloc** |Huanghua, Shashank   | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | Current Algo  |          |          |            |            |                |
 |       | Possible new algo and limitations |           |          |            |            |                |
 |       | Best choice for our workload |             |          |              |             |                    |
-|18-Mar-2021  |         |          |          |            |              |                    |
+| |         |          |          |            |              |                    |
 |23-Mar-2021  |  **SNS Repair**  |Nikita   | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |            |              |                    |
 |       | Current Design  |          |          |            |            |                |
 |       | Data Rebalance |           |          |            |            |                |
