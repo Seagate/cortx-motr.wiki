@@ -30,7 +30,7 @@ The CORTX-Community can join the upcoming training using the provided invite or 
 |25-Feb-2021  |  **Transaction** |Anatoliy     | [INVITE](https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics) |[Presentation]() | [Recording](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/Training/Forms/AllItems.aspx?id=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FTraining%2FCORTX%20Training%2FMotr%20Deep%20Dive%20Sessions%20%2D%20Feb%202021%2FRecording%2FMotr%20Deep%20Dive%20Sessions%2D25%2DFeb%2D21%2Emp4&parent=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FTraining%2FCORTX%20Training%2FMotr%20Deep%20Dive%20Sessions%20%2D%20Feb%202021%2FRecording&p=true&originalPath=aHR0cHM6Ly9zZWFnYXRldGVjaG5vbG9neS5zaGFyZXBvaW50LmNvbS86djovcy9ndGVhbWRydjEvdGRyaXZlMTIyNC9FZGp0eXVPMUkzNUhyd09jcmltSnlxOEJCWlNiUk9LX0FrWkJvVkdoUG1iTmhBP3J0aW1lPXUyRkhkX3ZoMkVn)  |                    |
 |       | Interface, high-level model of data flows inside BE        |         |     |            |       |                    |
 |       | Why do we need BE         |         |     |            |       |                    |
-|09-Mar-2021  |  **Transaction** |Anatoliy     |  |            |              |                    |
+|TBD  |  **Transaction** |Anatoliy     |  |            |              |                    |
 |       | Write Log Ahead, FOL conceptual view  |          |          |                |              |                    |
 |       | Logging Structure |             |          |                     |                  |                    |
 |       | Group and its impact on performance |             |          |              |             |                    |
