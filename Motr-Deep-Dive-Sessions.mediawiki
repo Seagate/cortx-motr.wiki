@@ -1,0 +1,298 @@
+<p>This page is created for the CORTX Open Source community. This page provides information for all the upcoming trainings. The CORTX-Community can join the upcoming training using the provided invite or view the recordings of previously recorded sessions. For preparation materials, see <a href="https://seagatetechnology.sharepoint.com/:f:/r/sites/gteamdrv1/tdrive1224/Training/CORTX%20Training?csf=1&amp;web=1&amp;e=5RaLve">CORTX Training</a>.</p>
+
+<table align="left" border="1" cellpadding="1" cellspacing="1" style="width:1150px">
+	<thead>
+		<tr>
+			<th scope="col" style="width:90px">Date</th>
+			<th scope="col" style="width:365px">Training Agenda</th>
+			<th scope="col" style="width:72px">Presenter</th>
+			<th scope="col" style="width:71px">Invite</th>
+			<th scope="col" style="width:122px">Presentation Link</th>
+			<th scope="col" style="width:126px">Recording Link</th>
+			<th scope="col" style="width:266px">Comments</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="width:90px">04-Feb-2021</td>
+			<td style="width:365px">Motr Libraries</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px"><a href="https://github.com/Seagate/cortx-motr/blob/documentation/doc/lib/index.rst">Presentation</a></td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">Motr libraris source code / headers</td>
+		</tr>
+		<tr>
+			<td style="width:90px">09-Feb-2021</td>
+			<td style="width:365px">
+			<p>DTM Design:</p>
+
+			<ul>
+				<li>Metadata DTM</li>
+				<li>Data DTM</li>
+				<li>Performance implication</li>
+				<li>Using special hardware to speed-up performance</li>
+			</ul>
+			</td>
+			<td style="width:72px">Anatoliy</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px"><a href="https://github.com/Seagate/cortx-motr/blob/documentation/doc/dev/dtm/dtm-hld.org">Presentation</a></td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">16-Feb-2021</td>
+			<td style="width:365px">State machines, ASTs, and localities</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px"><a href="https://github.com/Seagate/cortx-motr/blob/documentation/doc/sm/index.rst">Presentation</a></td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">18-Feb-2021</td>
+			<td style="width:365px">
+			<p>RPC and FOPs:</p>
+
+			<ul>
+				<li>Coalescing of RPC request</li>
+				<li>Possible improvements</li>
+				<li>Timeout and error handling</li>
+				<li>Deadlock detection</li>
+				<li>xcode</li>
+			</ul>
+			</td>
+			<td style="width:72px">&nbsp;</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px"><a href="https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/Training/Forms/AllItems.aspx?id=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FTraining%2FCORTX%20Training%2FMotr%20Deep%20Dive%20Sessions%20%2D%20Feb%202021%2FRecording%2FRPC%2Ditem%2Dsession%20%2D%2018%2DFeb%2D21%2Etxt&amp;parent=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FTraining%2FCORTX%20Training%2FMotr%20Deep%20Dive%20Sessions%20%2D%20Feb%202021%2FRecording&amp;p=true&amp;originalPath=aHR0cHM6Ly9zZWFnYXRldGVjaG5vbG9neS5zaGFyZXBvaW50LmNvbS86dDovcy9ndGVhbWRydjEvdGRyaXZlMTIyNC9FYU5Jb0hPaW5pSkVyMnBWeEMzWDdIb0JUMnhPWTdEbXh1bzZFZ3N5OVlOQmlnP3J0aW1lPTNHUGM5X3JoMkVn">Presentation</a></td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">23-Feb-2021</td>
+			<td style="width:365px">
+			<p>Request handler, and FOM:</p>
+
+			<ul>
+				<li>Queuing of IOs in motr?</li>
+				<li>Adding support to stop processing new IOs and keep adding them to queue. (queue non-volatile?)</li>
+				<li>Types of FOM
+				<ul>
+					<li>Read FOM</li>
+					<li>Write FOM</li>
+					<li>CAS FOM etc</li>
+				</ul>
+				</li>
+				<li>FOM Scheduling and AST</li>
+				<li>Advantages and disadvantages of AST</li>
+				<li>Possible design alternatives to AST</li>
+			</ul>
+			</td>
+			<td style="width:72px">Madhav and Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">
+			<p>Nikita to provide sessions on:</p>
+
+			<ul>
+				<li>Advantages and disadvantages of AST</li>
+				<li>Possible design alternatives to AST</li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:90px">25-Feb-2021</td>
+			<td style="width:365px">
+			<p>Transactions:</p>
+
+			<ul>
+				<li>Interface, high-level model of data flows inside BE</li>
+				<li>Why do we need BE</li>
+			</ul>
+			</td>
+			<td style="width:72px">Anatoliy</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">NA</td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">11-Mar-2021</td>
+			<td style="width:365px">
+			<p>Transactions:</p>
+
+			<ul>
+				<li>Write Log Ahead, FOL conceptual view</li>
+				<li>Logging Structure</li>
+				<li>Group and its impact on performance</li>
+				<li>Stob IO performance for transactions and how it can be speed up</li>
+				<li>Use of SSDs for metadata</li>
+				<li>Credit Calculations</li>
+			</ul>
+			</td>
+			<td style="width:72px">Anatoliy</td>
+			<td style="width:71px"><a href="https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics">Invite</a></td>
+			<td style="width:122px">NA</td>
+			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Layout and Pools Versions:</p>
+
+			<ul>
+				<li>Formulaic Pool Versions Details</li>
+				<li>Switching Policy</li>
+				<li>Write object flow end-to-end</li>
+				<li>Code flow and important data structure</li>
+				<li>Read object flow end-to-end</li>
+				<li>Code flow and important data structure</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Metadata operation flow for following use case:</p>
+
+			<ul>
+				<li>Reads (lookup)</li>
+				<li>Write (lookup and update)</li>
+				<li>DIX PUT</li>
+				<li>DIX GET</li>
+				<li>DIX DELETE</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Resource Manager:</p>
+
+			<ul>
+				<li>RM Selection if current one goes down</li>
+				<li>Use case for read and write</li>
+				<li>Resource Locking and failure handling</li>
+			</ul>
+			</td>
+			<td style="width:72px">&nbsp;</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Confd:</p>
+
+			<ul>
+				<li>Topology and its mapping with motr data structure</li>
+				<li>How the data structure gets update with HA events</li>
+				<li>Types of external Hare Event Motr process</li>
+			</ul>
+			</td>
+			<td style="width:72px">&nbsp;</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">Motr Client (Clovis) and its functionality</td>
+			<td style="width:72px">Madhav</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>B-Tree in Motr:</p>
+
+			<ul>
+				<li>Current structure</li>
+				<li>Typical B-Tree node addition, removal and its add operation to transaction</li>
+				<li>Basic B-Tree operation standard can we separate them from motr action and database</li>
+				<li>Can we get rid of volatile files from node? will help in Swap Space Task</li>
+				<li>Credit calculations</li>
+				<li>New B-Tree Design</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Balloc:</p>
+
+			<ul>
+				<li>Current Algo</li>
+				<li>Possible new algo and limitations</li>
+				<li>Best choice for our workload</li>
+			</ul>
+			</td>
+			<td style="width:72px">Huanghua and&nbsp; Shashank</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>SNS Repairs:</p>
+
+			<ul>
+				<li>Current Design</li>
+				<li>Data Rebalance</li>
+				<li>Metadata Rebalance</li>
+				<li>Sliding Window Protocol advantage and disadvantage</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">Parity declustering</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">Debugging tools and techniques</td>
+			<td style="width:72px">Anatoliy</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
