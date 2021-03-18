@@ -1,4 +1,4 @@
-<p>This page is created for the CORTX Open Source community. This page provides information for all the upcoming trainings. The CORTX-Community can join the upcoming training using the provided invite or view the recordings of previously recorded sessions. For preparation materials, see <a href="https://seagatetechnology.sharepoint.com/:f:/r/sites/gteamdrv1/tdrive1224/Training/CORTX%20Training?csf=1&amp;web=1&amp;e=5RaLve">CORTX Training</a>.</p>
+<p>This page is created for the CORTX Open Source community. The CORTX-Community can join the upcoming training using the provided invite or view the recordings of previously recorded sessions. For additional information, see <a href="https://seagatetechnology.sharepoint.com/:f:/r/sites/gteamdrv1/tdrive1224/Training/CORTX%20Training?csf=1&amp;web=1&amp;e=5RaLve">CORTX Training</a>.</p>
 
 <table align="left" border="1" cellpadding="1" cellspacing="1" style="width:1150px">
 	<thead>
