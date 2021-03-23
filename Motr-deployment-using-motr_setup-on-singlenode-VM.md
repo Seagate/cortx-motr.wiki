@@ -1,8 +1,11 @@
 Pre requisites:
 
-* all the required fields are populated on confstor.
+* VM should have a minimum 10 disks, 2 for metadata, 8 disk for (4+2+2) configuration.
 * cluster definition file should be available if we are doing a manual deploy without hare.
-
+Installl 3rd prty components
+```
+curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
+```
 follow the below steps to deploy motr and hare component on a single node VM.
 1. Add yum repos for motr, hare, consul
 ```
@@ -17,7 +20,6 @@ yum -y install consul --nogpgcheck
 yum install -y cortx-motr --nogpgcheck
 yum install -y cortx-hare --nogpgcheck
 yum install -y cortx-py-utils --nogpgcheck
-pip3 install toml pyyaml
 ```
 
 3. create a machine-id - Required only for VM, not on HW
@@ -39,6 +41,8 @@ cat /etc/machine-id
 - metadata_devices - metadata devices
 - data_devices - data devices
 ```
+MACHINEID=`cat /etc/machine-id`
+HOSTNAME=`hostname`
 conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>name=srvnode-1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>hostname=$HOSTNAME"
@@ -47,9 +51,13 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>c
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sdc"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sde"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdk"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>metadata_devices[0]=/dev/sdf"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdg"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdh"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdi"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdj"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>private_interfaces[0]=eth1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>transport_type=lnet"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>interface_type=tcp"
@@ -128,29 +136,35 @@ update hostname, data_iface, data devices
 ```
 [root@ssc-vm-1409 ~]# cat /root/singlenode.yaml
 # Cluster Description File (CDF).
-# See `cfgen --help-schema` for the format description.
 
 nodes:
-  - hostname: ssc-vm-2004.colo.seagate.com # [user@]hostname
-    data_iface: eth3        # name of data network interface
-    #data_iface_type: tcp   # type of network interface (optional);
-                            # supported values: "tcp" (default), "o2ib"
+  - hostname: ssc-vm-1981.colo.seagate.com # [user@]hostname
+    data_iface: eth0        # name of data network interface
     m0_servers:
       - runs_confd: true
         io_disks:
           data: []
       - io_disks:
-          #meta_data: /path/to/meta-data_volume
+          meta_data: /dev/vg_srvnode-1_md1/lv_raw_md1
           data:
-            - /dev/{data_device1}
-            - /dev/{data_device2}
+            - /dev/sdc
+            - /dev/sdd
+            - /dev/sde
+            - /dev/sdk
+      - io_disks:
+          meta_data: /dev/vg_srvnode-1_md2/lv_raw_md2
+          data:
+            - /dev/sdg
+            - /dev/sdh
+            - /dev/sdi
+            - /dev/sdj
     m0_clients:
       s3: 0         # number of S3 servers to start
       other: 2      # max quantity of other Motr clients this host may have
 pools:
   - name: the pool
-    #type: sns  # optional; supported values: "sns" (default), "dix", "md"
-    data_units: 1
-    parity_units: 0
-    #allowed_failures: { site: 0, rack: 0, encl: 0, ctrl: 0, disk: 0 }
+    type: sns  # optional; supported values: "sns" (default), "dix", "md"
+    data_units: 4
+    parity_units: 2
+
 ```
