@@ -45,11 +45,11 @@ cat /etc/machine-id
 - data_devices - data devices
 ```
 MACHINEID1=`cat /etc/machine-id`
-MACHINEID2=ssh {node2} cat /etc/machine-id
-MACHINEID3=ssh {node3} cat /etc/machine-id
+MACHINEID2=`ssh {node2} cat /etc/machine-id`
+MACHINEID3=`ssh {node3} cat /etc/machine-id`
 HOSTNAME1=`hostname`
-HOSTNAME2=ssh {node2} `hostname`
-HOSTNAME3=ssh {node3} `hostname`
+HOSTNAME2=`ssh {node2} hostname`
+HOSTNAME3=`ssh {node3} hostname`
 conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>name=srvnode-1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>hostname=$HOSTNAME1"
