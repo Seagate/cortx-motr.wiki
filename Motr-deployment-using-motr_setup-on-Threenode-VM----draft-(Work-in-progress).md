@@ -9,6 +9,8 @@ Installl 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
+create passwordless login between all the nodes.
+
 follow the below steps to deploy motr and hare component on a single node VM.
 1. Add yum repos for motr, hare, consul
 ```
