@@ -39,40 +39,65 @@ cat /etc/machine-id
 - metadata_devices - metadata devices
 - data_devices - data devices
 ```
+conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>name=srvnode-1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>hostname=$HOSTNAME"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>type=VM"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg_count=2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sdc"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>metadata_devices[0]=/dev/sdf"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdg"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdh"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>private_interfaces[0]=eth1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>transport_type=lnet"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>interface_type=tcp"
+```
+```
+# cat /root/provisioner_cluster.json
 {
-  "cluster": {
-    "server_nodes": {
-      "0a31807456be14965f31b49314f5664e": "srvnode-1",
-    },
-    "srvnode-1": {
-      "machine_id": "0a31807456be14965f31b49314f5664e",
-      "hostname": "ssc-vm-2004.colo.seagate.com",
-      "node_type": "VM",
+  "server_node": {
+    "cbebb1cc492b719e95fd9b2b6059b719": {
+      "name": "srvnode-1",
+      "hostname": "ssc-vm-1981.colo.seagate.com",
+      "type": "VM",
+      "storage": {
+        "cvg_count": "2",
+        "cvg": [
+          {
+            "metadata_devices": [
+              "/dev/sdb"
+            ],
+            "data_devices": [
+              "/dev/sdc",
+              "/dev/sdd"
+            ]
+          },
+          {
+            "metadata_devices": [
+              "/dev/sdf"
+            ],
+            "data_devices": [
+              "/dev/sdg",
+              "/dev/sdh"
+            ]
+          }
+        ]
+      },
       "network": {
         "data": {
-          "public_interfaces": [
-            "eth1",
-            "eth2"
-          ],
-          "private_interfaces": [
-            "eth3",
-            "eth4"
-          ],
+          "transport_type": "lnet",
           "interface_type": "tcp",
-          "transport_type": "lnet"
+          "private_interfaces": [
+            "eth0"
+          ]
         }
-      },
-      "storage": {
-        "metadata_devices": [
-          "/dev/sdb"
-        ],
-        "data_devices": [
-          "/dev/sdc"
-        ]
       }
     }
   }
 }
+
 ```
 Run mini provisioner 
 ```
