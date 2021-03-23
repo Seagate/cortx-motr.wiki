@@ -11,7 +11,7 @@ curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rp
 ```
 create passwordless login between all the nodes.
 
-follow the below steps to deploy motr and hare component on a single node VM.
+follow the below steps to deploy motr and hare component on all nodes.
 1. Add yum repos for motr, hare, consul , replace with the required build
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
@@ -19,13 +19,13 @@ yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cor
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/lustre/custom/tcp/
 ```
 
-2. Install dependent rpm, cortx-motr and cortx-hare.
+2. Install dependent rpm, cortx-motr and cortx-hare - run this on all nodes.
 ```
 yum install -y cortx-motr cortx-hare cortx-py-utils  --nogpgcheck
 
 ```
 
-3. create a machine-id - Required only for VM, not on HW
+3. create a machine-id - Required only for VM, not on HW - run this on all nodes
 ```
 rm -f /etc/machine-id /var/lib/dbus/machine-id
 dbus-uuidgen --ensure=/etc/machine-id
@@ -33,7 +33,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json /root/motr_cluster.json with below config - shoule be executed only primary node.
+4. Create confStor json /root/motr_cluster.json with below config - run this only on primary node.
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -144,7 +144,7 @@ example confstore file
 }
 
 ```
-Run mini provisioner 
+Run mini provisioner on all nodes
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json
@@ -155,12 +155,14 @@ Run mini provisioner
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
+#Run this command only on Primary node
 hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
 6. Run m0crate test	
 Test IO
 Testing:
+#Run this command only on Primary node
 ```
 dd if=/dev/urandom of=/tmp/128M bs=1M count=128
 /opt/seagate/cortx/hare/libexec/m0crate-io-conf > /tmp/m0crate-io.yaml
