@@ -34,7 +34,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json /root/motr_cluster.json with below config - run this only on primary node.
+4. Create confStor json /root/provisioner_cluster.json with below config - run this only on primary node.
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
