@@ -146,10 +146,10 @@ example confstore file
 ```
 Run mini provisioner 
 ```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
 ```
 5. create cdf file
 - Create a cdf file, See reference section 1 for more details
