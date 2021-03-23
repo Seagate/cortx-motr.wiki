@@ -50,7 +50,6 @@ MACHINEID3=`ssh {node3} cat /etc/machine-id`
 HOSTNAME1=`hostname`
 HOSTNAME2=`ssh {node2} hostname`
 HOSTNAME3=`ssh {node3} hostname`
-conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>name=srvnode-1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>hostname=$HOSTNAME1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>type=VM"
@@ -66,7 +65,6 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>network>
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>network>data>interface_type=tcp"
 
 #configuration for Node-2
-conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID2"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>name=srvnode-2"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>hostname=$HOSTNAME2"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>type=VM"
@@ -82,7 +80,6 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>network>
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>network>data>interface_type=tcp"
 
 #configuration for node-3
-conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID3"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>name=srvnode-3"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>hostname=$HOSTNAME3"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>type=VM"
