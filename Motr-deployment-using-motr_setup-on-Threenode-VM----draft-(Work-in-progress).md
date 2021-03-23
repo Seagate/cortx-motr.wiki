@@ -147,6 +147,7 @@ example confstore file
 Run mini provisioner on all nodes
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
