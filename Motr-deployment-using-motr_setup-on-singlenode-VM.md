@@ -2,6 +2,7 @@ Pre requisites:
 
 * VM should have a minimum 10 disks, 2 for metadata, 8 disk for (4+2+2) configuration.
 * cluster definition file should be available if we are doing a manual deploy without hare.
+
 Installl 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
