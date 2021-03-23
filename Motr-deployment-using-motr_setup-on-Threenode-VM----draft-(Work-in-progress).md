@@ -94,7 +94,9 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>transport_type=lnet"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>interface_type=tcp"
 
-cp /root/provisioner_cluster.json on all three nodes on same location.
+#cp /root/provisioner_cluster.json on all three nodes on same location.
+scp /root/provisioner_cluster.json $HOSTNAME2:/root/provisioner_cluster.json
+scp /root/provisioner_cluster.json $HOSTNAME3:/root/provisioner_cluster.json
 ```
 example confstore file
 ```
