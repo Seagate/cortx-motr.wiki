@@ -33,7 +33,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json /root/motr_cluster.json with below config
+4. Create confStor json /root/motr_cluster.json with below config - shoule be executed only primary node.
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -44,27 +44,62 @@ cat /etc/machine-id
 - metadata_devices - metadata devices
 - data_devices - data devices
 ```
-MACHINEID=`cat /etc/machine-id`
-HOSTNAME=`hostname`
-conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>name=srvnode-1"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>hostname=$HOSTNAME"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>type=VM"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg_count=2"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sdc"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdd"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[2]=/dev/sde"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[3]=/dev/sdk"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>metadata_devices[0]=/dev/sdf"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdg"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdh"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[2]=/dev/sdi"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[3]=/dev/sdj"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>private_interfaces[0]=eth1"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>transport_type=lnet"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>interface_type=tcp"
+MACHINEID1=`cat /etc/machine-id`
+MACHINEID2=ssh {node2} cat /etc/machine-id
+MACHINEID3=ssh {node3} cat /etc/machine-id
+HOSTNAME1=`hostname`
+HOSTNAME2=`hostname`
+HOSTNAME3=`hostname`
+conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>name=srvnode-1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>hostname=$HOSTNAME1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>type=VM"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg_count=2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[0]>data_devices[0]=/dev/sdc"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[1]>metadata_devices[0]=/dev/sde"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[1]>data_devices[0]=/dev/sdf"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>storage>cvg[1]>data_devices[1]=/dev/sdg"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>network>data>private_interfaces[0]=eth1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>network>data>transport_type=lnet"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>network>data>interface_type=tcp"
+
+#configuration for Node-2
+conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>name=srvnode-2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>hostname=$HOSTNAME2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>type=VM"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg_count=2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[0]>data_devices[0]=/dev/sdc"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[1]>metadata_devices[0]=/dev/sde"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[1]>data_devices[0]=/dev/sdf"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>storage>cvg[1]>data_devices[1]=/dev/sdg"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>network>data>private_interfaces[0]=eth1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>network>data>transport_type=lnet"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID2>network>data>interface_type=tcp"
+
+#configuration for node-3
+conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID3"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>name=srvnode-3"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>hostname=$HOSTNAME3"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>type=VM"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg_count=2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[0]>data_devices[0]=/dev/sdc"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[1]>metadata_devices[0]=/dev/sde"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[1]>data_devices[0]=/dev/sdf"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>storage>cvg[1]>data_devices[1]=/dev/sdg"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>private_interfaces[0]=eth1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>transport_type=lnet"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>interface_type=tcp"
+
+cp /root/provisioner_cluster.json on all three nodes on same location.
 ```
+example confstore file
 ```
 # cat /root/provisioner_cluster.json
 {
