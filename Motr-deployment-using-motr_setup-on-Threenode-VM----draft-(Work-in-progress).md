@@ -12,7 +12,7 @@ curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rp
 create passwordless login between all the nodes.
 
 follow the below steps to deploy motr and hare component on a single node VM.
-1. Add yum repos for motr, hare, consul
+1. Add yum repos for motr, hare, consul , replace with the required build
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
