@@ -21,10 +21,8 @@ yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cor
 
 2. Install dependent rpm, cortx-motr and cortx-hare.
 ```
-yum -y install consul --nogpgcheck
-yum install -y cortx-motr --nogpgcheck
-yum install -y cortx-hare --nogpgcheck
-yum install -y cortx-py-utils --nogpgcheck
+yum install -y cortx-motr cortx-hare cortx-py-utils  --nogpgcheck
+
 ```
 
 3. create a machine-id - Required only for VM, not on HW
