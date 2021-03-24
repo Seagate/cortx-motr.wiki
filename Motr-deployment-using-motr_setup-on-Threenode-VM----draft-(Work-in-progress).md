@@ -12,11 +12,11 @@ Installl 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
-create passwordless login between all the nodes.
+## create passwordless login between all the nodes.
 all the nodes should have access to each other
 
-follow the below steps to deploy motr and hare component on all nodes.
-## Add yum repos for motr, hare, consul , replace with the required build
+## follow the below steps to deploy motr and hare component on all nodes.
+Add yum repos for motr, hare, consul , replace with the required build.
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
@@ -47,13 +47,15 @@ cat /etc/machine-id
 - transport_type - lnet
 - metadata_devices - metadata devices
 - data_devices - data devices
+
+Replace {node2} and {node3} with appropriate hostname.
 ```
 MACHINEID1=`cat /etc/machine-id`
 MACHINEID2=`ssh {node2} cat /etc/machine-id`
 MACHINEID3=`ssh {node3} cat /etc/machine-id`
-HOSTNAME1=`hostname`
-HOSTNAME2=`ssh {node2} hostname`
-HOSTNAME3=`ssh {node3} hostname`
+HOSTNAME1=`hostname --fqdn`
+HOSTNAME2=`ssh {node2} hostname --fqdn`
+HOSTNAME3=`ssh {node3} hostname --fqdn`
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>name=srvnode-1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>hostname=$HOSTNAME1"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID1>type=VM"
@@ -112,11 +114,11 @@ scp /root/provisioner_cluster.json $HOSTNAME3:/root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
 ```
 ## create cdf file
-- Create a cdf file, See reference section 1 for more details
+- Create a cdf file, refer [threenode.yaml](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#threenode-cluster-definition-file) for more details
 - bootstrap cluster.
 ```
 #Run this command only on Primary node
-hctl bootstrap --mkfs /root/singlenode.yaml
+hctl bootstrap --mkfs /root/threenode.yaml
 ```
 
 ## Run m0crate test	
@@ -129,27 +131,29 @@ dd if=/dev/urandom of=/tmp/128M bs=1M count=128
 m0crate -S /tmp/m0crate-io.yaml
 ```
 
-References:
+* # References:
+
+
 # Template description and availability.
-```
+
 post_install
-TMPL_MACHINE_ID  - Machine ID, refer step 4 for details
-TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
-TMPL_DATADEVICE_00 - first Data device for group 0
-TMPL_DATADEVICE_01 - second Data device for group 0
-TMPL_METADATADEVICE_00 - first Metadata disk device for group 0
-TMPL_DATADEVICE_10 - first Data device for group 1
-TMPL_DATADEVICE_11- second Data device for group 1
-TMPL_METADATADEVICE_10 - first Metadata disk device for group 1
-TMPL_CVG_NR_GROUP - Number of disk groups.
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machine ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
+- TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
+- TMPL_DATADEVICE_00 - first Data device for group 0
+- TMPL_DATADEVICE_01 - second Data device for group 0
+- TMPL_METADATADEVICE_00 - first Metadata disk device for group 0
+- TMPL_DATADEVICE_10 - first Data device for group 1
+- TMPL_DATADEVICE_11- second Data device for group 1
+- TMPL_METADATADEVICE_10 - first Metadata disk device for group 1
+- TMPL_CVG_NR_GROUP - Number of disk groups.
 prepare
-TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc)
-TMPL_XPORT_TYPE - Transport type(lnet or libfabric)
+- TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc)
+- TMPL_XPORT_TYPE - Transport type(lnet or libfabric)
 config
-TMPL_TYPE - Node type "HW or VM"
+- TMPL_TYPE - Node type "HW or VM"
 test
-TMPL_HOSTNAME - Hostname of the current node.
-```
+- TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
+
 # threenode cluster definition file.
 update hostname, data_iface, data devices
 ```
