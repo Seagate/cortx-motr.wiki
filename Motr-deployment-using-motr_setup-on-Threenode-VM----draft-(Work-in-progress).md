@@ -7,7 +7,7 @@ Pre requisites:
 
 * cluster definition file should be available if we are doing a manual deploy without hare.
 
-1. Run below steps on all nodes.
+## Run below steps on all nodes.
 Installl 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
@@ -16,20 +16,20 @@ create passwordless login between all the nodes.
 all the nodes should have access to each other
 
 follow the below steps to deploy motr and hare component on all nodes.
-2. Add yum repos for motr, hare, consul , replace with the required build
+## Add yum repos for motr, hare, consul , replace with the required build
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/lustre/custom/tcp/
 ```
 
-3. Install dependent rpm, cortx-motr and cortx-hare - run this on all nodes.
+## Install dependent rpm, cortx-motr and cortx-hare - run this on all nodes.
 ```
 yum install -y cortx-motr cortx-hare cortx-py-utils  --nogpgcheck
 
 ```
 
-4. create a machine-id - Required only for VM, not on HW - run this on all nodes
+## create a machine-id - Required only for VM, not on HW - run this on all nodes
 ```
 rm -f /etc/machine-id /var/lib/dbus/machine-id
 dbus-uuidgen --ensure=/etc/machine-id
@@ -37,7 +37,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-5. Create confStor json /root/provisioner_cluster.json with below config - run this only on primary node.
+## Create confStor json /root/provisioner_cluster.json with below config - run this only on primary node.
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -102,53 +102,8 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>
 scp /root/provisioner_cluster.json $HOSTNAME2:/root/provisioner_cluster.json
 scp /root/provisioner_cluster.json $HOSTNAME3:/root/provisioner_cluster.json
 ```
-example confstore file
-```
-# cat /root/provisioner_cluster.json
-{
-  "server_node": {
-    "cbebb1cc492b719e95fd9b2b6059b719": {
-      "name": "srvnode-1",
-      "hostname": "ssc-vm-1981.colo.seagate.com",
-      "type": "VM",
-      "storage": {
-        "cvg_count": "2",
-        "cvg": [
-          {
-            "metadata_devices": [
-              "/dev/sdb"
-            ],
-            "data_devices": [
-              "/dev/sdc",
-              "/dev/sdd"
-            ]
-          },
-          {
-            "metadata_devices": [
-              "/dev/sdf"
-            ],
-            "data_devices": [
-              "/dev/sdg",
-              "/dev/sdh"
-            ]
-          }
-        ]
-      },
-      "network": {
-        "data": {
-          "transport_type": "lnet",
-          "interface_type": "tcp",
-          "private_interfaces": [
-            "eth0"
-          ]
-        }
-      }
-    }
-  }
-}
 
-```
-Run mini provisioner on all nodes
+## Run mini provisioner on all nodes
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///root/provisioner_cluster.json
@@ -156,7 +111,7 @@ Run mini provisioner on all nodes
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
 ```
-6. create cdf file
+## create cdf file
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
@@ -164,7 +119,7 @@ Run mini provisioner on all nodes
 hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
-7. Run m0crate test	
+## Run m0crate test	
 Test IO
 Testing:
 #Run this command only on Primary node
@@ -175,7 +130,7 @@ m0crate -S /tmp/m0crate-io.yaml
 ```
 
 References:
-1. Template description and availability.
+# Template description and availability.
 ```
 post_install
 TMPL_MACHINE_ID  - Machine ID, refer step 4 for details
@@ -195,7 +150,7 @@ TMPL_TYPE - Node type "HW or VM"
 test
 TMPL_HOSTNAME - Hostname of the current node.
 ```
-2. threenode cluster definition file.
+# threenode cluster definition file.
 update hostname, data_iface, data devices
 ```
 [root@ssc-vm-1409 ~]# cat /root/threenode.yaml
@@ -263,5 +218,52 @@ pools:
     type: sns  # optional; supported values: "sns" (default), "dix", "md"
     data_units: 4
     parity_units: 2
+
+```
+ 
+# example confstore file
+```
+# cat /root/provisioner_cluster.json
+{
+  "server_node": {
+    "cbebb1cc492b719e95fd9b2b6059b719": {
+      "name": "srvnode-1",
+      "hostname": "ssc-vm-1981.colo.seagate.com",
+      "type": "VM",
+      "storage": {
+        "cvg_count": "2",
+        "cvg": [
+          {
+            "metadata_devices": [
+              "/dev/sdb"
+            ],
+            "data_devices": [
+              "/dev/sdc",
+              "/dev/sdd"
+            ]
+          },
+          {
+            "metadata_devices": [
+              "/dev/sdf"
+            ],
+            "data_devices": [
+              "/dev/sdg",
+              "/dev/sdh"
+            ]
+          }
+        ]
+      },
+      "network": {
+        "data": {
+          "transport_type": "lnet",
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth0"
+          ]
+        }
+      }
+    }
+  }
+}
 
 ```
