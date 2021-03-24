@@ -1,10 +1,12 @@
 Pre requisites:
 
-* VM should have a minimum 10 disks, 2 for metadata, 8 disk for (4+2+2) configuration.
+* VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
+  for ex : for 4+2+2 on three node, should have atleast 2 (io service) X 2 data disk on each node and 2 (ioservice) X 1 metadata disk = Minimum 6 disk should be available.
+           for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
+
 * cluster definition file should be available if we are doing a manual deploy without hare.
 
-Run below steps on all nodes.
-
+1. Run below steps on all nodes.
 Installl 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
@@ -13,20 +15,20 @@ create passwordless login between all the nodes.
 all the nodes should have access to each other
 
 follow the below steps to deploy motr and hare component on all nodes.
-1. Add yum repos for motr, hare, consul , replace with the required build
+2. Add yum repos for motr, hare, consul , replace with the required build
 ```
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/cortx_iso/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/
 yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-510/3rd_party/lustre/custom/tcp/
 ```
 
-2. Install dependent rpm, cortx-motr and cortx-hare - run this on all nodes.
+3. Install dependent rpm, cortx-motr and cortx-hare - run this on all nodes.
 ```
 yum install -y cortx-motr cortx-hare cortx-py-utils  --nogpgcheck
 
 ```
 
-3. create a machine-id - Required only for VM, not on HW - run this on all nodes
+4. create a machine-id - Required only for VM, not on HW - run this on all nodes
 ```
 rm -f /etc/machine-id /var/lib/dbus/machine-id
 dbus-uuidgen --ensure=/etc/machine-id
@@ -34,7 +36,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json /root/provisioner_cluster.json with below config - run this only on primary node.
+5. Create confStor json /root/provisioner_cluster.json with below config - run this only on primary node.
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -153,7 +155,7 @@ Run mini provisioner on all nodes
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
 ```
-5. create cdf file
+6. create cdf file
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
@@ -161,7 +163,7 @@ Run mini provisioner on all nodes
 hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
-6. Run m0crate test	
+7. Run m0crate test	
 Test IO
 Testing:
 #Run this command only on Primary node
@@ -172,7 +174,27 @@ m0crate -S /tmp/m0crate-io.yaml
 ```
 
 References:
-1. Singlenode cluster definition file.
+1. Template description and availability.
+```
+post_install
+TMPL_MACHINE_ID  - Machine ID, refer step 4 for details
+TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
+TMPL_DATADEVICE_00 - first Data device for group 0
+TMPL_DATADEVICE_01 - second Data device for group 0
+TMPL_METADATADEVICE_00 - first Metadata disk device for group 0
+TMPL_DATADEVICE_10 - first Data device for group 1
+TMPL_DATADEVICE_11- second Data device for group 1
+TMPL_METADATADEVICE_10 - first Metadata disk device for group 1
+TMPL_CVG_NR_GROUP - Number of disk groups.
+prepare
+TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc)
+TMPL_XPORT_TYPE - Transport type(lnet or libfabric)
+config
+TMPL_TYPE - Node type "HW or VM"
+test
+TMPL_HOSTNAME - Hostname of the current node.
+```
+2. threenode cluster definition file.
 update hostname, data_iface, data devices
 ```
 [root@ssc-vm-1409 ~]# cat /root/threenode.yaml
