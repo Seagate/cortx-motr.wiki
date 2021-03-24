@@ -100,6 +100,12 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>transport_type=lnet"
 conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID3>network>data>interface_type=tcp"
 
+#configure data, parity and spare.
+CLUSTER_ID=5c427765-ecf5-4387-bfa4-d6d53494b159
+conf json:///root/provisioner_cluster.json set "cluster>$CLUSTER_ID>storage_set[0]>durability>data=4"
+conf json:///root/provisioner_cluster.json set "cluster>$CLUSTER_ID>storage_set[0]>durability>parity=2"
+conf json:///root/provisioner_cluster.json set "cluster>$CLUSTER_ID>storage_set[0]>durability>spare=0"
+
 #cp /root/provisioner_cluster.json on all three nodes on same location.
 scp /root/provisioner_cluster.json $HOSTNAME2:/root/provisioner_cluster.json
 scp /root/provisioner_cluster.json $HOSTNAME3:/root/provisioner_cluster.json
@@ -139,20 +145,24 @@ m0crate -S /tmp/m0crate-io.yaml
 post_install
 - TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
 - TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
-- TMPL_DATADEVICE_00 - first Data device for group 0
-- TMPL_DATADEVICE_01 - second Data device for group 0
-- TMPL_METADATADEVICE_00 - first Metadata disk device for group 0
-- TMPL_DATADEVICE_10 - first Data device for group 1
-- TMPL_DATADEVICE_11- second Data device for group 1
-- TMPL_METADATADEVICE_10 - first Metadata disk device for group 1
-- TMPL_CVG_NR_GROUP - Number of disk groups.
+- TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
+- TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
+- TMPL_METADATADEVICE_00 - first Metadata disk device for group 0, default:/dev/sdb
+- TMPL_DATADEVICE_10 - first Data device for group 1, default:/dev/sdf
+- TMPL_DATADEVICE_11- second Data device for group 1, default:/dev/sdg
+- TMPL_METADATADEVICE_10 - first Metadata disk device for group 1, default:/dev/sde
+- TMPL_CVG_NR_GROUP - Number of disk groups, default:2
 
 prepare
-- TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc)
-- TMPL_XPORT_TYPE - Transport type(lnet or libfabric)
+- TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc), default:tcp
+- TMPL_XPORT_TYPE - Transport type(lnet or libfabric), Default: lnet
+- TMPL_CLUSTER_ID - Cluster ID
+- TMPL_POOL_DATA - Pool config for data units, Default 4
+- TMPL_POOL_PARITY - Pool config for parity units, Default 2
+- TMPL_POOL_SPARE - Pool config for spare units, Default 0
 
 config
-- TMPL_TYPE - Node type "HW or VM"
+- TMPL_TYPE - Node type "HW or VM", Default: VM
 
 test
 - TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
