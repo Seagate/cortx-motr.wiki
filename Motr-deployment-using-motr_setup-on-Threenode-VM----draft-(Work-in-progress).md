@@ -1,8 +1,9 @@
 Pre requisites:
 
 * VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
-  for ex : for 4+2+2 on three node, should have atleast 2 (io service) X 2 data disk on each node and 2 (ioservice) X 1 metadata disk = Minimum 6 disk should be available.
-           for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
+  for ex : 
+  - for 4+2+2 on three node, should have atleast 2 (io service) X 2 data disk on each node and 2 (ioservice) X 1 metadata disk = Minimum 6 disk should be available.
+  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
 
 * cluster definition file should be available if we are doing a manual deploy without hare.
 
