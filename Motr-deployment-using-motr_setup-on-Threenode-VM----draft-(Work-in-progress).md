@@ -175,12 +175,11 @@ References:
 1. Singlenode cluster definition file.
 update hostname, data_iface, data devices
 ```
-[root@ssc-vm-1409 ~]# cat /root/singlenode.yaml
+[root@ssc-vm-1409 ~]# cat /root/threenode.yaml
 # Cluster Description File (CDF).
-
 nodes:
-  - hostname: ssc-vm-1981.colo.seagate.com # [user@]hostname
-    data_iface: eth0        # name of data network interface
+  - hostname: {HOSTNAME1} # [user@]hostname
+    data_iface: eth1        # name of data network interface
     m0_servers:
       - runs_confd: true
         io_disks:
@@ -190,15 +189,49 @@ nodes:
           data:
             - /dev/sdc
             - /dev/sdd
-            - /dev/sde
-            - /dev/sdk
       - io_disks:
           meta_data: /dev/vg_srvnode-1_md2/lv_raw_md2
           data:
+            - /dev/sdf
             - /dev/sdg
-            - /dev/sdh
-            - /dev/sdi
-            - /dev/sdj
+    m0_clients:
+      s3: 0         # number of S3 servers to start
+      other: 2      # max quantity of other Motr clients this host may have
+  - hostname: {HOSTNAME2} # [user@]hostname
+    data_iface: eth1        # name of data network interface
+    m0_servers:
+      - runs_confd: true
+        io_disks:
+          data: []
+      - io_disks:
+          meta_data: /dev/vg_srvnode-2_md1/lv_raw_md1
+          data:
+            - /dev/sdc
+            - /dev/sdd
+      - io_disks:
+          meta_data: /dev/vg_srvnode-2_md2/lv_raw_md2
+          data:
+            - /dev/sdf
+            - /dev/sdg
+    m0_clients:
+      s3: 0         # number of S3 servers to start
+      other: 2      # max quantity of other Motr clients this host may have
+  - hostname: {HOSTNAME3} # [user@]hostname
+    data_iface: eth1        # name of data network interface
+    m0_servers:
+      - runs_confd: true
+        io_disks:
+          data: []
+      - io_disks:
+          meta_data: /dev/vg_srvnode-3_md1/lv_raw_md1
+          data:
+            - /dev/sdc
+            - /dev/sdd
+      - io_disks:
+          meta_data: /dev/vg_srvnode-3_md2/lv_raw_md2
+          data:
+            - /dev/sdf
+            - /dev/sdg
     m0_clients:
       s3: 0         # number of S3 servers to start
       other: 2      # max quantity of other Motr clients this host may have
