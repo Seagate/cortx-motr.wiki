@@ -137,7 +137,7 @@ m0crate -S /tmp/m0crate-io.yaml
 # Template description and availability.
 
 post_install
-- TMPL_MACHINE_ID  - Machine ID, refer [Create Machine ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
 - TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
 - TMPL_DATADEVICE_00 - first Data device for group 0
 - TMPL_DATADEVICE_01 - second Data device for group 0
@@ -146,11 +146,14 @@ post_install
 - TMPL_DATADEVICE_11- second Data device for group 1
 - TMPL_METADATADEVICE_10 - first Metadata disk device for group 1
 - TMPL_CVG_NR_GROUP - Number of disk groups.
+
 prepare
 - TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc)
 - TMPL_XPORT_TYPE - Transport type(lnet or libfabric)
+
 config
 - TMPL_TYPE - Node type "HW or VM"
+
 test
 - TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
 
