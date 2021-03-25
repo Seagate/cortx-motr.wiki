@@ -138,6 +138,16 @@
 			<td style="width:266px">&nbsp;</td>
 		</tr>
 		<tr>
+			<td style="width:90px">25-Mar-2021</td>
+			<td style="width:365px">
+			<p>State machines, asts, fom, practical example of writing and debugging</p></td>
+			<td style="width:72px">Ivan A</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px"><a href="https://github.com/Seagate/cortx-motr/blob/documentation/doc/dev/dtm/sm-doc/README.md">PDF</a></td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
 			<td style="width:90px">TBD</td>
 			<td style="width:365px">
 			<p>Layout and Pools Versions:</p>
