@@ -108,13 +108,21 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>d
 }
 
 ```
-Run mini provisioner 
+Run mini provisioner using /root/motr_cluster.json
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
 ```
+OR
+Run mini provisioner using template.
+```
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/motr.test.tmpl
+```
+
 5. create cdf file
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
@@ -169,3 +177,29 @@ pools:
     parity_units: 2
 
 ```
+2. Template description and availability.
+
+post_install
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
+- TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
+- TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
+- TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
+- TMPL_METADATADEVICE_00 - first Metadata disk device for group 0, default:/dev/sdb
+- TMPL_DATADEVICE_10 - first Data device for group 1, default:/dev/sdf
+- TMPL_DATADEVICE_11- second Data device for group 1, default:/dev/sdg
+- TMPL_METADATADEVICE_10 - first Metadata disk device for group 1, default:/dev/sde
+- TMPL_CVG_NR_GROUP - Number of disk groups, default:2
+
+prepare
+- TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc), default:tcp
+- TMPL_XPORT_TYPE - Transport type(lnet or libfabric), Default: lnet
+- TMPL_CLUSTER_ID - Cluster ID
+- TMPL_POOL_DATA - Pool config for data units, Default 4
+- TMPL_POOL_PARITY - Pool config for parity units, Default 2
+- TMPL_POOL_SPARE - Pool config for spare units, Default 0
+
+config
+- TMPL_TYPE - Node type "HW or VM", Default: VM
+
+test
+- TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
