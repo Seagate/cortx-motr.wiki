@@ -119,6 +119,15 @@ scp /root/provisioner_cluster.json $HOSTNAME3:/root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/provisioner_cluster.json
 ```
+or run mini provisioner using template on all nodes.
+Run mini provisioner using template.
+```
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/motr.config.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/motr.test.tmpl
+```
+
 ## create cdf file
 - Create a cdf file, refer [threenode.yaml](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#threenode-cluster-definition-file) for more details
 - bootstrap cluster.
