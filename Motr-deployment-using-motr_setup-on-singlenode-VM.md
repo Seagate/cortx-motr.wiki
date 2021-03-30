@@ -51,7 +51,6 @@ Run mini provisioner using template.
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config yaml:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
 /opt/seagate/cortx/motr/bin/motr_setup prepare --config yaml:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 /opt/seagate/cortx/motr/bin/motr_setup config --config yaml:///opt/seagate/cortx/motr/conf/motr.config.tmpl
-/opt/seagate/cortx/motr/bin/motr_setup test --config yaml:///opt/seagate/cortx/motr/conf/motr.test.tmpl
 ```
 
 5. create cdf file
@@ -65,7 +64,12 @@ hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
 ## Test the system
-1. Run m0crate test	
+1. Run Test Interface
+```
+/opt/seagate/cortx/motr/bin/motr_setup test --config yaml:///opt/seagate/cortx/motr/conf/motr.test.tmpl
+```
+
+Run m0crate test	
 Test IO
 Testing:
 ```
