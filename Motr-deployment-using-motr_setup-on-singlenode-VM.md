@@ -64,7 +64,8 @@ Run mini provisioner using template.
 hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
-6. Run m0crate test	
+## Test the system
+1. Run m0crate test	
 Test IO
 Testing:
 ```
@@ -73,7 +74,7 @@ dd if=/dev/urandom of=/tmp/128M bs=1M count=128
 m0crate -S /tmp/m0crate-io.yaml
 ```
 
-References:
+## References
 1. Singlenode cluster definition file.
 update hostname, data_iface, data devices
 ```
