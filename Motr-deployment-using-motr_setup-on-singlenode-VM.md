@@ -32,7 +32,7 @@ systemctl status network
 cat /etc/machine-id
 ```
 4. Create confStor json **/root/motr_cluster.json** with below config.  
-**<<<UJJWAL>> THIS STEP NEEDS TO AVOIDED. Template is the only way to pass information. **
+**UJJWAL: THIS STEP NEEDS TO AVOIDED. Template is the only way to pass information. **
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
