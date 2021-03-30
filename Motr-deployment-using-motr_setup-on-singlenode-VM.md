@@ -1,9 +1,9 @@
 Pre requisites:
+* VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
+  for ex : 
+  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
 
-* VM should have a minimum 10 disks, 2 for metadata, 8 disk for (4+2+2) configuration.
-* cluster definition file should be available if we are doing a manual deploy without hare.
-
-Installl 3rd prty components
+Install 3rd prty components
 ```
 curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash
 ```
@@ -41,73 +41,7 @@ cat /etc/machine-id
 - transport_type - lnet
 - metadata_devices - metadata devices
 - data_devices - data devices
-```
-MACHINEID=`cat /etc/machine-id`
-HOSTNAME=`hostname`
-conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>name=srvnode-1"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>hostname=$HOSTNAME"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>type=VM"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg_count=2"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sdc"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdd"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[2]=/dev/sde"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[3]=/dev/sdk"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>metadata_devices[0]=/dev/sdf"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdg"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdh"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[2]=/dev/sdi"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[3]=/dev/sdj"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>private_interfaces[0]=eth1"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>transport_type=lnet"
-conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>interface_type=tcp"
-```
-```
-# cat /root/provisioner_cluster.json
-{
-  "server_node": {
-    "cbebb1cc492b719e95fd9b2b6059b719": {
-      "name": "srvnode-1",
-      "hostname": "ssc-vm-1981.colo.seagate.com",
-      "type": "VM",
-      "storage": {
-        "cvg_count": "2",
-        "cvg": [
-          {
-            "metadata_devices": [
-              "/dev/sdb"
-            ],
-            "data_devices": [
-              "/dev/sdc",
-              "/dev/sdd"
-            ]
-          },
-          {
-            "metadata_devices": [
-              "/dev/sdf"
-            ],
-            "data_devices": [
-              "/dev/sdg",
-              "/dev/sdh"
-            ]
-          }
-        ]
-      },
-      "network": {
-        "data": {
-          "transport_type": "lnet",
-          "interface_type": "tcp",
-          "private_interfaces": [
-            "eth0"
-          ]
-        }
-      }
-    }
-  }
-}
 
-```
 Run mini provisioner using /root/motr_cluster.json
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
@@ -118,10 +52,10 @@ Run mini provisioner using /root/motr_cluster.json
 OR
 Run mini provisioner using template.
 ```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
-/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/motr.config.tmpl
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/motr.test.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config yaml:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup prepare --config yaml:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup config --config yaml:///opt/seagate/cortx/motr/conf/motr.config.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup test --config yaml:///opt/seagate/cortx/motr/conf/motr.test.tmpl
 ```
 
 5. create cdf file
@@ -204,3 +138,71 @@ config
 
 test
 - TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
+
+```
+MACHINEID=`cat /etc/machine-id`
+HOSTNAME=`hostname`
+conf json:///root/provisioner_cluster.json set "server_node=$MACHINEID"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>name=srvnode-1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>hostname=$HOSTNAME"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>type=VM"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg_count=2"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>metadata_devices[0]=/dev/sdb"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[0]=/dev/sdc"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[1]=/dev/sdd"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[2]=/dev/sde"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[0]>data_devices[3]=/dev/sdk"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>metadata_devices[0]=/dev/sdf"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[0]=/dev/sdg"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[1]=/dev/sdh"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[2]=/dev/sdi"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>storage>cvg[1]>data_devices[3]=/dev/sdj"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>private_interfaces[0]=eth1"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>transport_type=lnet"
+conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>data>interface_type=tcp"
+```
+```
+# cat /root/provisioner_cluster.json
+{
+  "server_node": {
+    "cbebb1cc492b719e95fd9b2b6059b719": {
+      "name": "srvnode-1",
+      "hostname": "ssc-vm-1981.colo.seagate.com",
+      "type": "VM",
+      "storage": {
+        "cvg_count": "2",
+        "cvg": [
+          {
+            "metadata_devices": [
+              "/dev/sdb"
+            ],
+            "data_devices": [
+              "/dev/sdc",
+              "/dev/sdd"
+            ]
+          },
+          {
+            "metadata_devices": [
+              "/dev/sdf"
+            ],
+            "data_devices": [
+              "/dev/sdg",
+              "/dev/sdh"
+            ]
+          }
+        ]
+      },
+      "network": {
+        "data": {
+          "transport_type": "lnet",
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth0"
+          ]
+        }
+      }
+    }
+  }
+}
+
+```
