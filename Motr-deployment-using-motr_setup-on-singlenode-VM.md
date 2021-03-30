@@ -1,4 +1,4 @@
-Pre requisites:
+# Pre requisites
 * VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
   for ex : 
   - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
@@ -31,7 +31,7 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json /root/motr_cluster.json with below config
+4. Create confStor json **/root/motr_cluster.json** with below config
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -43,6 +43,7 @@ cat /etc/machine-id
 - data_devices - data devices
 - Pool config (1+0, 4+2, etc)
 
+Motr Provisioner Steps# 
 Run mini provisioner using template.
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config yaml:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
