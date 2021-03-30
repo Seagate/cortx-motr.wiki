@@ -54,6 +54,8 @@ Run mini provisioner using template.
 ```
 
 5. create cdf file
+**UJJWAL: THIS STEP NEEDS TO BE AVOIDED. NOTE, THIS WILL NOT BE RUN BY CORTX PROVISIONER. THIS CAN BE DONE IN INIT INTERFACE.**
+
 - Create a cdf file, See reference section 1 for more details
 - bootstrap cluster.
 ```
