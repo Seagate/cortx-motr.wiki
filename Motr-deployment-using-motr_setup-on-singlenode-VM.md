@@ -43,14 +43,6 @@ cat /etc/machine-id
 - data_devices - data devices
 - Pool config (1+0, 4+2, etc)
 
-Run mini provisioner using /root/motr_cluster.json
-```
-/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
-/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
-```
-OR
 Run mini provisioner using template.
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config yaml:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
@@ -206,4 +198,11 @@ conf json:///root/provisioner_cluster.json set "server_node>$MACHINEID>network>d
   }
 }
 
+```
+Run mini provisioner using /root/motr_cluster.json
+```
+/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/motr_cluster.json
+/opt/seagate/cortx/motr/bin/motr_setup test --config json:///root/motr_cluster.json
 ```
