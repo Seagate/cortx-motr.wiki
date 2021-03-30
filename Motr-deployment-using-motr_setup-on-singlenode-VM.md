@@ -119,7 +119,8 @@ OR
 Run mini provisioner using template.
 ```
 /opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl
-/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+/opt/seagate/cortx/motr/bin/motr_setup config --config json:///opt/seagate/cortx/motr/conf/motr.config.tmpl
 /opt/seagate/cortx/motr/bin/motr_setup test --config json:///opt/seagate/cortx/motr/conf/motr.test.tmpl
 ```
 
