@@ -31,8 +31,9 @@ dbus-uuidgen --ensure
 systemctl status network
 cat /etc/machine-id
 ```
-4. Create confStor json **/root/motr_cluster.json** with below config.  
-** UJJWAL: THIS STEP NEEDS TO BE AVOIDED. Template is the only way to pass information. **
+4. Create confStor json **/root/motr_cluster.json** with below config. 
+ 
+**UJJWAL: THIS STEP NEEDS TO BE AVOIDED. Template is the only way to pass information.**
 - machine-id - form /etc/machine-id
 - hostname - hostname for primary node srvnode-1
 - node_type - VM
@@ -54,6 +55,7 @@ Run mini provisioner using template.
 ```
 
 5. create cdf file
+
 **UJJWAL: THIS STEP NEEDS TO BE AVOIDED. NOTE, THIS WILL NOT BE RUN BY CORTX PROVISIONER. THIS CAN BE DONE IN INIT INTERFACE.**
 
 - Create a cdf file, See reference section 1 for more details
