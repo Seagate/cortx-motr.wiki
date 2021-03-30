@@ -41,6 +41,7 @@ cat /etc/machine-id
 - transport_type - lnet
 - metadata_devices - metadata devices
 - data_devices - data devices
+- Pool config (1+0, 4+2, etc)
 
 Run mini provisioner using /root/motr_cluster.json
 ```
