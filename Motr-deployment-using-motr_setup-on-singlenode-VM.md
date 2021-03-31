@@ -29,7 +29,6 @@ cat /etc/machine-id
 ```
 ## Modify templates with the below changes.
  
-**UJJWAL: THIS STEP NEEDS TO BE AVOIDED. Template is the only way to pass information.**
 post_install
 - TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
 - TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
@@ -40,6 +39,10 @@ post_install
 - TMPL_DATADEVICE_11- second Data device for group 1, default:/dev/sdg
 - TMPL_METADATADEVICE_10 - first Metadata disk device for group 1, default:/dev/sde
 - TMPL_CVG_NR_GROUP - Number of disk groups, default:2
+- TMPL_CLUSTER_ID - Cluster ID, default:5c427765-ecf5-4387-bfa4-d6d53494b159
+- TMPL_POOL_DATA - Pool configuration or cluster configuration for data units, default: 1
+- TMPL_POOL_PARITY - Pool configuration or cluster configuration for parity units, default: 0
+- TMPL_POOL_SPARE - Pool configuration or cluster configuration for spare units, default: 0
 
 prepare
 - TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc), default:tcp
