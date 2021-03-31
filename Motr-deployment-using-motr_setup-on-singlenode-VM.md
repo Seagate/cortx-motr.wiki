@@ -31,7 +31,7 @@ cat /etc/machine-id
  
 **UJJWAL: THIS STEP NEEDS TO BE AVOIDED. Template is the only way to pass information.**
 post_install
-- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM----draft-(Work-in-progress)#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes) for details
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
 - TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
 - TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
 - TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
