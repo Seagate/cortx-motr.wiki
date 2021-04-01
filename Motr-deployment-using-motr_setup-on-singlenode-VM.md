@@ -46,7 +46,6 @@ post_install
 
 prepare
 - TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
-- TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
 - TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
 - TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
 - TMPL_DATADEVICE_10 - first Data device for group 1, default:/dev/sdf
