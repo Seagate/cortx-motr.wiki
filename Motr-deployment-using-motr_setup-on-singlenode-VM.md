@@ -1,7 +1,7 @@
 ## Pre requisites
 * VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
   for ex : 
-  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
+  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( /dev/sdb,c,d,e,f,g.  2 data disk for each io service, 1 metadata disk for each io service)
 
 ## Install 3rd prty components
 ```
@@ -45,7 +45,15 @@ post_install
 - TMPL_POOL_SPARE - Pool configuration or cluster configuration for spare units, default: 0
 
 prepare
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
+- TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
+- TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
+- TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
+- TMPL_DATADEVICE_10 - first Data device for group 1, default:/dev/sdf
+- TMPL_DATADEVICE_11- second Data device for group 1, default:/dev/sdg
+- TMPL_CVG_NR_GROUP - Number of disk groups, default:2
 - TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc), default:tcp
+- TMPL_INTERFACE - private data interface, defaule:eth1
 - TMPL_XPORT_TYPE - Transport type(lnet or libfabric), Default: lnet
 - TMPL_CLUSTER_ID - Cluster ID
 - TMPL_POOL_DATA - Pool config for data units, Default 4
@@ -53,9 +61,11 @@ prepare
 - TMPL_POOL_SPARE - Pool config for spare units, Default 0
 
 config
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
 - TMPL_TYPE - Node type "HW or VM", Default: VM
 
 test
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
 - TMPL_HOSTNAME - Hostname of the current node using hostname --fqdn
 
 ## Motr Provisioner Steps
@@ -122,7 +132,7 @@ sed -i "s#TMPL_HOSTNAME#$HOSTNAME1#" /opt/seagate/cortx/motr/conf/motr.test.tmpl
 
 - Create a cdf file, See reference section 1 for more details
 https://raw.githubusercontent.com/Seagate/cortx-motr/create_confstorekey/scripts/install/opt/seagate/cortx/motr/share/examples/singlenode.yaml
-and modify hostname.
+and modify hostname - {HOSTNAME1} parameter.
 - bootstrap cluster.
 
 ```
@@ -130,12 +140,7 @@ hctl bootstrap --mkfs /root/singlenode.yaml
 ```
 
 ## Test the system
-## Run Test Interface
-```
-/opt/seagate/cortx/motr/bin/motr_setup test --config yaml:///opt/seagate/cortx/motr/conf/motr.test.tmpl
-```
-
-Run m0crate test	
+## Run m0crate test	
 Test IO
 Testing:
 ```
