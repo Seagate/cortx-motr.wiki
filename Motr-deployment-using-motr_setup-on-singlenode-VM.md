@@ -121,7 +121,10 @@ sed -i "s#TMPL_HOSTNAME#$HOSTNAME1#" /opt/seagate/cortx/motr/conf/motr.test.tmpl
 **UJJWAL: THIS STEP NEEDS TO BE AVOIDED. NOTE, THIS WILL NOT BE RUN BY CORTX PROVISIONER. THIS CAN BE DONE IN INIT INTERFACE.**
 
 - Create a cdf file, See reference section 1 for more details
+https://raw.githubusercontent.com/Seagate/cortx-motr/create_confstorekey/scripts/install/opt/seagate/cortx/motr/share/examples/singlenode.yaml
+and modify hostname.
 - bootstrap cluster.
+
 ```
 hctl bootstrap --mkfs /root/singlenode.yaml
 ```
