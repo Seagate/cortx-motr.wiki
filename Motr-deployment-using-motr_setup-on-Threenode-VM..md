@@ -3,7 +3,7 @@ Pre requisites:
 * VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
   for ex : 
   - for 4+2+2 on three node, should have atleast 2 (io service) X 2 data disk on each node and 2 (ioservice) X 1 metadata disk = Minimum 6 disk should be available.
-  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
+  - for 1+0, there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. Recommended to configure 6 disks ( 2 data disk for each io service, 1 metadata disk for each io service)
 
 ## Run below steps on all nodes.
 Installl 3rd prty components
@@ -48,11 +48,20 @@ post_install
 - TMPL_METADATADEVICE_10 - first Metadata disk device for group 1, default:/dev/sde
 - TMPL_CVG_NR_GROUP - Number of disk groups, default:2
 - TMPL_CLUSTER_ID - Cluster ID, default:5c427765-ecf5-4387-bfa4-d6d53494b159
-- TMPL_POOL_DATA - Pool configuration or cluster configuration for data units, default: 1
-- TMPL_POOL_PARITY - Pool configuration or cluster configuration for parity units, default: 0
+- TMPL_POOL_DATA - Pool configuration or cluster configuration for data units, default: 4
+- TMPL_POOL_PARITY - Pool configuration or cluster configuration for parity units, default: 2
 - TMPL_POOL_SPARE - Pool configuration or cluster configuration for spare units, default: 0
 
 prepare
+- TMPL_MACHINE_ID  - Machine ID, refer [Create Machind ID](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#create-a-machine-id---required-only-for-vm-not-on-hw) for details
+- TMPL_NAME - Name of the node, for ex : srvnode-1, srvnode-2, etc
+- TMPL_DATADEVICE_00 - first Data device for group 0, default: /dev/sdc
+- TMPL_DATADEVICE_01 - second Data device for group 0, default: /dev/sdd
+- TMPL_METADATADEVICE_00 - first Metadata disk device for group 0, default:/dev/sdb
+- TMPL_DATADEVICE_10 - first Data device for group 1, default:/dev/sdf
+- TMPL_DATADEVICE_11- second Data device for group 1, default:/dev/sdg
+- TMPL_METADATADEVICE_10 - first Metadata disk device for group 1, default:/dev/sde
+- TMPL_CVG_NR_GROUP - Number of disk groups, default:2
 - TMPL_IFACE_TYPE - Interface type(tcp, o2ib, etc), default:tcp
 - TMPL_XPORT_TYPE - Transport type(lnet or libfabric), Default: lnet
 - TMPL_CLUSTER_ID - Cluster ID
@@ -189,9 +198,11 @@ sed -i "s#TMPL_POOL_SPARE#$spare#" /opt/seagate/cortx/motr/conf/motr.post_instal
 sed -i "s#TMPL_MACHINE_ID#$MACHINEID1#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_DATADEVICE_00#/dev/sdc#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_DATADEVICE_01#/dev/sdd#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+sed -i "s#TMPL_METADATADEVICE_00#/dev/sdb#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_DATADEVICE_10#/dev/sdf#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_DATADEVICE_11#/dev/sdg#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_CVG_NR_GROUP#'$nr_grp'#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
+sed -i "s#TMPL_METADATADEVICE_10#/dev/sde#" /opt/seagate/cortx/motr/conf/motr.post_prepare.tmpl
 sed -i "s#TMPL_IFACE_TYPE#tcp#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_INTERFACE#eth1#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
 sed -i "s#TMPL_XPORT_TYPE#lnet#" /opt/seagate/cortx/motr/conf/motr.prepare.tmpl
