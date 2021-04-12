@@ -1,7 +1,7 @@
 ## Pre requisites
-* VM should have a enough data disks based on cluster configuration (data+parity+spare) and metadata disk for each io service.
+* VM should have a enough data disks based on cluster configuration (data + parity + spare) and metadata disk for each io service.
   for ex : 
-  - for 1+0 (N+K), there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. Recommended to configure 2 data disks for each io service, 1 metadata disk for each io service.
+  - for 1+0 (N+K), there should be minimum 2 disk, 1 for data disk and 1 for metadata disk. Recommended to configure 6 disks (2 data disk for each io service, 1 metadata disk for each io service)
 
 ## Install 3rd party components
 ```
