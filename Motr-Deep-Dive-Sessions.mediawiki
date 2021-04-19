@@ -172,10 +172,6 @@
 			<ul>
 				<li>Formulaic Pool Versions Details</li>
 				<li>Switching Policy</li>
-				<li>Write object flow end-to-end</li>
-				<li>Code flow and important data structure</li>
-				<li>Read object flow end-to-end</li>
-				<li>Code flow and important data structure</li>
 			</ul>
 			</td>
 			<td style="width:72px">Nikita</td>
@@ -184,6 +180,37 @@
 			<td style="width:126px">&nbsp;</td>
 			<td style="width:266px">&nbsp;</td>
 		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Write object flow end-to-end:</p>
+
+			<ul>
+				<li>Code flow and important data structure</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
+			<p>Read object flow end-to-end:</p>
+
+			<ul>
+				<li>Code flow and important data structure</li>
+			</ul>
+			</td>
+			<td style="width:72px">Nikita</td>
+			<td style="width:71px">&nbsp;</td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+
 		<tr>
 			<td style="width:90px">TBD</td>
 			<td style="width:365px">
