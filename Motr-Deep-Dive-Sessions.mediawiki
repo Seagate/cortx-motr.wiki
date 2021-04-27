@@ -167,6 +167,23 @@
 		<tr>
 			<td style="width:90px">29-Apr-2021</td>
 			<td style="width:365px">
+			<p>Balloc:</p>
+
+			<ul>
+				<li>Current Algo</li>
+				<li>Possible new algo and limitations</li>
+				<li>Best choice for our workload</li>
+			</ul>
+			</td>
+			<td style="width:72px">Huanghua and&nbsp; Shashank</td>
+			<td style="width:71px"><a href="https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics">Invite</a></td>
+			<td style="width:122px">&nbsp;</td>
+			<td style="width:126px">&nbsp;</td>
+			<td style="width:266px">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width:90px">TBD</td>
+			<td style="width:365px">
 			<p>Layout and Pools Versions:</p>
 
 			<ul>
@@ -175,7 +192,7 @@
 			</ul>
 			</td>
 			<td style="width:72px">Nikita</td>
-			<td style="width:71px"><a href="https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics">Invite</a></td>
+			<td style="width:71px">&nbsp;</td>
 			<td style="width:122px">&nbsp;</td>
 			<td style="width:126px">&nbsp;</td>
 			<td style="width:266px">&nbsp;</td>
@@ -288,23 +305,6 @@
 			</ul>
 			</td>
 			<td style="width:72px">Nikita</td>
-			<td style="width:71px">&nbsp;</td>
-			<td style="width:122px">&nbsp;</td>
-			<td style="width:126px">&nbsp;</td>
-			<td style="width:266px">&nbsp;</td>
-		</tr>
-		<tr>
-			<td style="width:90px">TBD</td>
-			<td style="width:365px">
-			<p>Balloc:</p>
-
-			<ul>
-				<li>Current Algo</li>
-				<li>Possible new algo and limitations</li>
-				<li>Best choice for our workload</li>
-			</ul>
-			</td>
-			<td style="width:72px">Huanghua and&nbsp; Shashank</td>
 			<td style="width:71px">&nbsp;</td>
 			<td style="width:122px">&nbsp;</td>
 			<td style="width:126px">&nbsp;</td>
