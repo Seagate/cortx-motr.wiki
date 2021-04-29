@@ -1,8 +1,8 @@
 This wiki provides information on how to build motr from source and then run a cluster of motr nodes.
 
-## Prequisites
+## Prerequisites
 
-1.  Create a fresh VM with CentOS 7.8.2003. ( Note: These steps were tested on Windows Hyper-V and VMware Workstation Pro 16, but should in theory work on any hypervisor)
+1.  Create a fresh VM with CentOS 7.9.2009. ( Note: These steps were tested on Windows Hyper-V and VMware Workstation Pro 16, but should in theory work on any hypervisor)
 
 2.  Follow the steps outline in this [guide](https://github.com/Seagate/cortx-motr/blob/main/doc/Quick-Start-Guide.rst) to build Motr from sources on your node.
 
