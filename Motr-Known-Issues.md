@@ -1,4 +1,7 @@
-## BESEG size not set properly
+## BESEG size not set based on LVM that are created for VM's
+
+Currently for VM motr meta-data(BESEG) size is fixed to the value of MOTR_M0D_IOS_BESEG_SIZE. 
+
 * Steps to check BESEG size parameter
 - Execute below command to find MOTR_M0D_IOS_BESEG_SIZE 
 ```
@@ -14,15 +17,16 @@ sed -i "/MOTR_M0D_IOS_BESEG_SIZE/s/.*/MOTR_M0D_IOS_BESEG_SIZE={min_lvm_size}/" /
 ```
 example:
 ```
-[root@ssc-vm-3645 ~]# grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
+$ grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
 #MOTR_M0D_IOS_BESEG_SIZE=4294967296
 
-[root@ssc-vm-3645 ~]# for i in $(lvs -o lv_path | grep srvnode | grep raw) ; do echo "lvm size of $i = $(lvs $i -o LV_SIZE --noheadings --units b --nosuffix)"  ; done
+$ for i in $(lvs -o lv_path | grep srvnode | grep raw) ; do echo "lvm size of $i = $(lvs $i -o LV_SIZE --noheadings --units b --nosuffix)"  ; done
 lvm size of /dev/vg_srvnode-1_md1/lv_raw_md1 =   26306674688
+$ sed -i "/MOTR_M0D_IOS_BESEG_SIZE/s/.*/MOTR_M0D_IOS_BESEG_SIZE=26306674688/" /etc/sysconfig/motr
 
-[root@ssc-vm-3645 ~]# sed -i "/MOTR_M0D_IOS_BESEG_SIZE/s/.*/MOTR_M0D_IOS_BESEG_SIZE=26306674688/" /etc/sysconfig/motr
-
-[root@ssc-vm-3645 ~]# grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
+$ grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
 MOTR_M0D_IOS_BESEG_SIZE=26306674688
 
+Solution :
+For long duration testing it is recommended to use larger value for the MOTR_M0D_IOS_BESEG_SIZE
 ```
