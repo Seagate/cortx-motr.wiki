@@ -15,6 +15,7 @@ for i in $(lvs -o lv_path | grep srvnode | grep raw) ; do echo "lvm size of $i =
 ```
 sed -i "/MOTR_M0D_IOS_BESEG_SIZE/s/.*/MOTR_M0D_IOS_BESEG_SIZE={min_lvm_size}/" /etc/sysconfig/motr
 ```
+- shutdown and bootstrap cluster with mkfs after doing this changes
 example:
 ```
 $ grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
@@ -26,6 +27,8 @@ $ sed -i "/MOTR_M0D_IOS_BESEG_SIZE/s/.*/MOTR_M0D_IOS_BESEG_SIZE=26306674688/" /e
 
 $ grep MOTR_M0D_IOS_BESEG_SIZE /etc/sysconfig/motr
 MOTR_M0D_IOS_BESEG_SIZE=26306674688
+
+$ hctl shutdown; hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
 
 Solution :
 For long duration testing it is recommended to use larger value for the MOTR_M0D_IOS_BESEG_SIZE
