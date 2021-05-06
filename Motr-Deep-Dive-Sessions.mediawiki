@@ -134,7 +134,7 @@
 			<td style="width:72px">Anatoliy</td>
 			<td style="width:71px">&nbsp;</td>
 			<td style="width:122px">NA</td>
-			<td style="width:126px"><a href="https://cortx.link/deep-dive-motr-playlist">MP4</a></td>
+			<td style="width:126px"><a href="https://www.youtube.com/watch?v=Ugjvx4sYgDU&list=PLOLUar3XSz2MFW789KmAbZ5vkMbGZbQfH&index=7">MP4</a></td>
 			<td style="width:266px">&nbsp;</td>
 		</tr>
 		<tr>
@@ -144,7 +144,7 @@
 			<td style="width:72px">Ivan A</td>
 			<td style="width:71px">&nbsp;</td>
 			<td style="width:122px"><a href="https://github.com/Seagate/cortx-motr/blob/documentation/doc/dev/dtm/sm-doc/README.md">PDF</a></td>
-			<td style="width:126px">&nbsp;</td>
+			<td style="width:126px"><a href="https://www.youtube.com/watch?v=cf8f2wjphc4&list=PLOLUar3XSz2MFW789KmAbZ5vkMbGZbQfH&index=8">MP4</a></td>
 			<td style="width:266px">&nbsp;</td>
 		</tr>
 <tr>
@@ -161,7 +161,7 @@
 			<td style="width:72px">Maxim Malezhin</td>
 			<td style="width:71px">&nbsp;</td>
 			<td style="width:122px">&nbsp;</td>
-			<td style="width:126px">&nbsp;</td>
+			<td style="width:126px"><a href="https://www.youtube.com/watch?v=SZEeu6Rc6WY&list=PLOLUar3XSz2MFW789KmAbZ5vkMbGZbQfH&index=9">MP4</a></td>
 			<td style="width:266px">&nbsp;</td>
       </tr>
 		<tr>
