@@ -176,9 +176,9 @@
 			</ul>
 			</td>
 			<td style="width:72px">Huanghua and&nbsp; Shashank</td>
-			<td style="width:71px"><a href="https://github.com/Seagate/cortx/blob/main/doc/meetings/Motr%20Deep%20Dive%20Sessions.ics">Invite</a></td>
+			<td style="width:71px"></td>
 			<td style="width:122px">&nbsp;</td>
-			<td style="width:126px">&nbsp;</td>
+			<td style="width:126px"><a href="">MP4</a></td>
 			<td style="width:266px">&nbsp;</td>
 		</tr>
 		<tr>
