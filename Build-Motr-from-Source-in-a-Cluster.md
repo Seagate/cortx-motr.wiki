@@ -22,7 +22,7 @@ This wiki provides information on how to build motr from source and then run a c
         ```
 
     1. Configure the CDF to "point" to each node in the cluster:
-        1. Add this text N-1 times, where N is the number of nodes to your CDF, `ip a` will provide your available data_iface values and `cat /etc/hostname` will return the nodes :
+        1. Add this text N-1 times, where N is the number of nodes to your CDF, `ip a` will provide your available data_iface values and `cat /etc/hostname` will return the hostname for the node :
             ```sh
             - hostname: ssu0     # [user@]hostname
               data_iface: ens33        # name of data network interface
