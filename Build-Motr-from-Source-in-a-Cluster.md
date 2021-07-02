@@ -22,7 +22,7 @@ This wiki provides information on how to build motr from source and then run a c
         ```
 
     1. Configure the CDF to "point" to each node in the cluster:
-        1. Add this text N-1 times, where N is the number of nodes to your CDF, `ip a` will provide your available data_iface values and `cat /etc/hostname` will return the hostname for the node :
+        1. Add this text N-1 times, where N is the number of nodes to your CDF. The `ip a` will provide your available data_iface values, you must use the one that has `state UP`. Next, you can get the hostname for the node by running `cat /etc/hostname`. However, in some cases, the hostname might not be publicly recognizable by other nodes, so it's recommended to put an IP address instead of a hostname.
             ```sh
             - hostname: ssu0     # [user@]hostname
               data_iface: ens33        # name of data network interface
@@ -201,12 +201,14 @@ This wiki provides information on how to build motr from source and then run a c
 	                 #    pools: [ the pool ]
 
 1. ### Disable the firewall on each node:
+    This is needed by s3 server, no need to do this if you don't have s3 client (`s3: 0`) on the CDF (at `m0_clients` section).
     ```sh
     sudo systemctl stop firewalld 
     sudo systemctl disable firewalld
     ```
 
 1. ### Make sure that selinux is disabled:
+    This is needed by s3 server, no need to do this if you don't have s3 client (`s3: 0`) on the CDF (at `m0_clients` section).
     * `vi /etc/selinux/config` and make sure that selinux is disabled
 
 1. ### Configure passwordless ssh:
@@ -238,6 +240,7 @@ This wiki provides information on how to build motr from source and then run a c
             PermitROotLogin without-password
             ```
 1. ### Run the following commands on ALL ( main and child ) nodes:
+    Should be run only once. If you run it twice, the second run will cancel out the setup. 
     ```sh
     sudo mkdir -p /var/motr
     for i in {0..9}; do
@@ -245,7 +248,9 @@ This wiki provides information on how to build motr from source and then run a c
         sudo losetup /dev/loop$i /var/motr/disk$i.img
     done
     ``` 
+    Check using `lsblk | grep loop` and make sure that you have loop devices listed.
 1. ### Start the cluster:
+    Run this at the main node, the first node (hostname) listed at the CDF.
     ```sh
     hctl bootstrap --mkfs ~/CDF.yaml
     ```
