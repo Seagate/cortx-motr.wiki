@@ -237,7 +237,7 @@ This wiki provides information on how to build motr from source and then run a c
         * And set the following parameters:
             ```sh
             PasswordAuthentication no
-            PermitROotLogin without-password
+            PermitRootLogin without-password
             ```
 1. ### Run the following commands on ALL ( main and child ) nodes:
     Should be run only once. If you run it twice, the second run will cancel out the setup. 
