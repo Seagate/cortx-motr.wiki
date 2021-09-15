@@ -12,7 +12,7 @@ This wiki provides information on how to build motr from source and then run a c
     * You can clone N times ( Note: This guide was tested with 2 nodes and 3 nodes, but in theory this should work for any N number of nodes )
 
 2.  ### Install HARE
-    * Choose any node in your cluster, we will call this node the master for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md). Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
+    * Choose any node in your cluster, we will call this node the master for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md) , and install HARE on all nodes. Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
 
 3.  ### Configure your CDF ( cluster description file ) to "point" to all nodes in your cluster:
     1.  Create the CDF:
@@ -59,7 +59,7 @@ This wiki provides information on how to build motr from source and then run a c
 	              data_iface: ens33        # name of data network interface
 	              #data_iface_type: o2ib  # type of network interface (optional);
 	                                      # supported values: "tcp" (default), "o2ib"
-	                m0_servers:
+	              m0_servers:
 	                      - runs_confd: true
 	                        io_disks:
 	                          data: []
@@ -76,10 +76,10 @@ This wiki provides information on how to build motr from source and then run a c
 	                            - /dev/loop7
 	                            - /dev/loop8
 	                            - /dev/loop9
-	                    m0_clients:
+	              m0_clients:
 	                      s3: 0         # number of S3 servers to start
 	                      other: 2      # max quantity of other Motr clients this host may have
-	                 pools:
+	        pools:
 	                   - name: the pool
 	                     #type: sns  # optional; supported values: "sns" (default), "dix", "md"
 	                     #disk_refs:
@@ -109,7 +109,7 @@ This wiki provides information on how to build motr from source and then run a c
 	              data_iface: ens33        # name of data network interface
 	              #data_iface_type: o2ib  # type of network interface (optional);
 	                                      # supported values: "tcp" (default), "o2ib"
-	                m0_servers:
+	              m0_servers:
 	                      - runs_confd: true
 	                        io_disks:
 	                          data: []
@@ -126,7 +126,7 @@ This wiki provides information on how to build motr from source and then run a c
 	                            - /dev/loop7
 	                            - /dev/loop8
 	                            - /dev/loop9
-	                    m0_clients:
+	              m0_clients:
 	                      s3: 0         # number of S3 servers to start
 	                      other: 2      # max quantity of other Motr clients this host may have
 	            
@@ -134,7 +134,7 @@ This wiki provides information on how to build motr from source and then run a c
 	              data_iface: ens33        # name of data network interface
 	              #data_iface_type: o2ib  # type of network interface (optional);
 	                                      # supported values: "tcp" (default), "o2ib"
-	                m0_servers:
+	              m0_servers:
 	                      - runs_confd: true
 	                        io_disks:
 	                          data: []
@@ -151,7 +151,7 @@ This wiki provides information on how to build motr from source and then run a c
 	                            - /dev/loop7
 	                            - /dev/loop8
 	                            - /dev/loop9
-	                    m0_clients:
+	              m0_clients:
 	                      s3: 0         # number of S3 servers to start
 	                      other: 2      # max quantity of other Motr clients this host may have
 	           
@@ -159,7 +159,7 @@ This wiki provides information on how to build motr from source and then run a c
 	              data_iface: ens33        # name of data network interface
 	              #data_iface_type: o2ib  # type of network interface (optional);
 	                                      # supported values: "tcp" (default), "o2ib"
-	                m0_servers:
+	              m0_servers:
 	                      - runs_confd: true
 	                        io_disks:
 	                          data: []
@@ -176,10 +176,10 @@ This wiki provides information on how to build motr from source and then run a c
 	                            - /dev/loop7
 	                            - /dev/loop8
 	                            - /dev/loop9
-	                    m0_clients:
+	              m0_clients:
 	                      s3: 0         # number of S3 servers to start
 	                      other: 2      # max quantity of other Motr clients this host may have
-	                 pools:
+	        pools:
 	                   - name: the pool
 	                     #type: sns  # optional; supported values: "sns" (default), "dix", "md"
 	                     #disk_refs:
