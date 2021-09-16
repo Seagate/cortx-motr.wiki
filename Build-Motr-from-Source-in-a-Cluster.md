@@ -12,7 +12,7 @@ This wiki provides information on how to build motr from source and then run a c
     * You can clone N times ( Note: This guide was tested with 2 nodes and 3 nodes, but in theory this should work for any N number of nodes )
 
 2.  ### Install HARE
-    * Choose any node in your cluster, we will call this node the master for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md). Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
+    * Choose any node in your cluster, we will call this node the master for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md), and install HARE on all nodes. Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
 
 3.  ### Configure your CDF ( cluster description file ) to "point" to all nodes in your cluster:
     1.  Create the CDF:
@@ -222,7 +222,7 @@ This wiki provides information on how to build motr from source and then run a c
         ```
         * And make sure that the following parameters are set:
             ```sh
-            PasswordAuthetication yes
+            PasswordAuthentication yes
             PermitRootLogin yes
             ```
     * On the main node:
@@ -265,7 +265,7 @@ This wiki provides information on how to build motr from source and then run a c
     hctl shutdown
     ```
 ### Tested by:
-- Sep 15, 2021: Naga Kishore Kommuri (nagakishore.kommuri@seagate.com), tested using CentOS Linux release 7.9.2009, verified with git tag CORTX-2.0.0-77 (#7d4d09cc9fd32ec7690c94298136b372069f3ce3) on main branch
+- Sep 15, 2021: Naga Kishore Kommuri (nagakishore.kommuri@seagate.com) using CentOS Linux release 7.9.2009, verified with git tag CORTX-2.0.0-77 (#7d4d09cc9fd32ec7690c94298136b372069f3ce3) on main branch
 - Jul 2, 2021: Daniar Kurniawan (daniar@uchicago.edu) using CentOS 7.8.2003 on 4 bare-metal servers hosted by [Chameleon](https://www.chameleoncloud.org/) (node_type=Skylake).
 - Feb 22, 2021: Mayur Gupta (mayur.gupta@seagate.com) using CentOS 7.8.2003 on a Windows laptop running VMware Workstation.
 - Feb 10, 2021: Patrick Hession (patrick.hession@seagate.com) using CentOS 7.8.2003 on a Windows laptop running Windows Hyper-V.
