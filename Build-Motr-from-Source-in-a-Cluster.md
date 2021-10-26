@@ -12,7 +12,7 @@ This wiki provides information on how to build motr from source and then run a c
     * You can clone N times ( Note: This guide was tested with 2 nodes and 3 nodes, but in theory this should work for any N number of nodes )
 
 2.  ### Install HARE
-    * Choose any node in your cluster, we will call this node the master for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md), and install HARE on all nodes. Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
+    * Choose any node in your cluster, we will call this node the Main node for ease of naming. Follow the [HARE installation guide](https://github.com/Seagate/cortx-hare/blob/main/README.md), and install HARE on all nodes. Once you get to the [Quick Start](https://github.com/Seagate/cortx-hare/blob/main/README.md#quick-start) you can return to this guide and continue with the next step below.
 
 3.  ### Configure your CDF ( cluster description file ) to "point" to all nodes in your cluster:
     1.  Create the CDF:
